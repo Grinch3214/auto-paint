@@ -10,6 +10,9 @@ export const LOGO = {
   height: 547,
 } as const
 
+/** sizes для фото или слайдера «до/после» в hero страницы услуги (карточка до 440px) */
+export const HERO_SNAPSHOT_SIZES = '(min-width: 480px) 440px, 90vw'
+
 /** sizes для фото в сетке работ: на мобиле карусель (обычное 80%, вертикальное 45%) */
 export const WORK_SIZES = {
   landscape: '(min-width: 768px) 25vw, 80vw',

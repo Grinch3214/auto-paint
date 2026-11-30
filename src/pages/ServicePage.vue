@@ -45,6 +45,7 @@ useSeo({
     :title="text.h1"
     :lead="text.lead"
     :work="page.heroWork"
+    :pair="page.heroPair"
     :caption="text.photoCaption"
   />
   <ServiceOverviewSection :id="id" :prices="page.prices" :prices-in-blocks="pricesInBlocks" />

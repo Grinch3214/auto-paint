@@ -3,6 +3,7 @@ import type { PaintCodeBrandId, PaintCodeZone } from './paintCodes'
 import type { ServicePageId } from './pages'
 import type { BlockId } from './blocks'
 import type { CaseId, CaseStepId } from './cases'
+import type { PairId, PairText } from './beforeAfter'
 import type { PriceGroupId, PriceItemId } from './prices'
 import type { ServiceId } from './services'
 import type { StageId } from './stages'
@@ -265,6 +266,8 @@ export interface CaseText extends SectionHeading {
 
 export type CasesContent = Record<CaseId, CaseText>
 
+export type BeforeAfterContent = Record<PairId, PairText>
+
 export interface Content {
   hero: HeroContent
   services: ServicesContent
@@ -274,6 +277,7 @@ export interface Content {
   stages: StagesContent
   works: WorksContent
   cases: CasesContent
+  beforeAfter: BeforeAfterContent
   estimate: EstimateContent
   faq: FaqContent
   visit: VisitContent
