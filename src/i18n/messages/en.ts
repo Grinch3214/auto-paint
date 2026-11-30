@@ -16,6 +16,11 @@ const en: Messages = {
     h1: 'Car painting in Batumi',
     lead: 'Site skeleton. The home page goes here.',
   },
+  beforeAfter: {
+    before: 'before',
+    after: 'after',
+    label: 'Before and after comparison: drag the slider',
+  },
   notFound: {
     seoTitle: 'Page not found — {BRAND}',
     h1: 'Page not found',

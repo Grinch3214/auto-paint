@@ -66,15 +66,15 @@ export default {
     brands: {
       toyota: {
         name: 'Toyota / Lexus',
-        where: 'სტიკერი შუა დგარზე, მძღოლის კარის ღიობში.',
+        where: 'სტიკერი შუა დგარზე, მძღოლის კარის ღიობში. ზოგ Hyundai-ზე — ფირფიტა კაპოტის ქვეშ.',
         label: 'C/TR — დახრილ ხაზამდე პირველი სიმბოლოები',
         example: '040, 1F7, 218',
       },
       hyundai: {
         name: 'Hyundai / Kia',
-        where: 'სტიკერი შუა დგარზე, მძღოლის კარის ღიობში.',
+        where: 'სტიკერი შუა დგარზე, მძღოლის კარის ღიობში. ზოგ Hyundai-ზე — ფირფიტა კაპოტის ქვეშ.',
         label: 'PAINT ან EXT',
-        example: 'PGU, NKA, W8',
+        example: 'PGU, NKA, SWP',
       },
       vag: {
         name: 'VW / Audi / Skoda',
@@ -128,8 +128,9 @@ export default {
       },
       chevrolet: {
         name: 'Chevrolet',
-        where: 'მძღოლის კარის ღიობში, ძველ მოდელებზე — SPID სტიკერი ხელთათმანების განყოფილებაში.',
-        label: 'კოდი WA-თი ან BC/CC',
+        where:
+          'SPID სტიკერი — ყველაზე ხშირად ხელთათმანების განყოფილებაში ან მის სახურავზე, ზოგ მოდელზე — მძღოლის კარის ღიობში.',
+        label: 'BC/CC: WA + 4 ციფრი ან 3-ნიშნა კოდი',
         example: 'GAZ, WA8555',
       },
       subaru: {

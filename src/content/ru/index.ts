@@ -6,6 +6,7 @@ import faq from './faq'
 import hero from './hero'
 import howto from './howto'
 import insurance from './insurance'
+import beforeAfter from './beforeAfter'
 import blocks from './blocks'
 import cases from './cases'
 import prices from './prices'
@@ -26,6 +27,7 @@ export default {
   stages,
   works,
   cases,
+  beforeAfter,
   estimate,
   faq,
   visit,

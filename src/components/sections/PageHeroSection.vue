@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BaseIcon from '@/components/BaseIcon.vue'
+import BeforeAfter from '@/components/blocks/BeforeAfter.vue'
 import { pagePath } from '@/config/pages'
 import { SITE } from '@/config/site'
+import { HERO_SNAPSHOT_SIZES } from '@/constants/images'
+import { BEFORE_AFTER } from '@/data/beforeAfter'
 import { WORKS } from '@/data/works'
 import { useContent, useI18n } from '@/i18n'
 import { imageSources } from '@/utils/image'
 import { phoneLink } from '@/utils/messengers'
+import type { PairId } from '@/types/beforeAfter'
 import type { PageId } from '@/types/pages'
 import type { WorkId } from '@/types/works'
 
@@ -15,6 +19,8 @@ const props = defineProps<{
   title: string
   lead: string
   work?: WorkId
+  /** пара «до/после» — слайдер вместо фото */
+  pair?: PairId
   caption?: string
 }>()
 
@@ -29,11 +35,20 @@ const photo = computed(() => {
     alt: content.value.works.items[work.id].alt,
   }
 })
+const pair = computed(() => {
+  if (!props.pair) return null
+  const data = BEFORE_AFTER[props.pair]
+  const text = content.value.beforeAfter[props.pair]
+  return {
+    before: { ...imageSources(data.folder, data.before), alt: text.before },
+    after: { ...imageSources(data.folder, data.after), alt: text.after },
+  }
+})
 </script>
 
 <template>
   <section class="page-hero">
-    <div class="page-hero__inner" :class="{ 'has-photo': photo }">
+    <div class="page-hero__inner" :class="{ 'has-photo': pair || photo }">
       <div class="page-hero__text">
         <h1 class="page-hero__title">{{ title }}</h1>
         <p class="page-hero__lead">{{ lead }}</p>
@@ -48,13 +63,21 @@ const photo = computed(() => {
         </div>
       </div>
 
-      <figure v-if="photo" class="snapshot">
+      <figure v-if="pair || photo" class="snapshot">
+        <BeforeAfter
+          v-if="pair"
+          :before="pair.before"
+          :after="pair.after"
+          :sizes="HERO_SNAPSHOT_SIZES"
+          eager
+        />
         <!-- первый экран: без lazy, иначе страдает LCP -->
         <img
+          v-else-if="photo"
           class="snapshot__img"
           :src="photo.src"
           :srcset="photo.srcset"
-          sizes="(min-width: 480px) 440px, 90vw"
+          :sizes="HERO_SNAPSHOT_SIZES"
           :alt="photo.alt"
           width="800"
           height="600"

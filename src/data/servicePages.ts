@@ -37,6 +37,7 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
   },
   wheelPaint: {
     heroWork: 'wheelsGloss',
+    heroPair: 'wheels',
     prices: ['wheel', 'wheelR17', 'wheelR19', 'caliper'],
     blocks: ['wheelPaint', 'curbRash', 'wheelColors', 'calipers', 'tireService'],
     stages: ['inspection', 'filler', 'primer', 'colorMatch', 'paintBooth', 'assembly'],

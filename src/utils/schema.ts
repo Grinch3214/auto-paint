@@ -22,6 +22,7 @@ export interface BusinessSchemaInput {
   logo: string
   image: string
   hasMap: string
+  sameAs: readonly string[]
   address: Record<string, string>
   geo: { latitude: number; longitude: number }
   openingHours: { days: readonly string[]; opens: string; closes: string }
@@ -45,6 +46,7 @@ export function businessSchema(input: BusinessSchemaInput) {
     logo: input.logo,
     image: input.image,
     hasMap: input.hasMap,
+    sameAs: input.sameAs,
     priceRange: '₾₾',
     currenciesAccepted: 'GEL',
     address: { '@type': 'PostalAddress', ...input.address },

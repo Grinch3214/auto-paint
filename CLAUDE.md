@@ -1,8 +1,8 @@
 # Car painting website
 
 Vite + Vue 3 + TypeScript + SCSS + vue-router, custom SSR prerender (no Nuxt, no Tailwind). Hosting: Cloudflare Pages.
-Plan, pages and decisions: `docs/ROADMAP.md` (it takes precedence over the brief `PAINT_SITE_BRIEF.md`).
-Talk to the user in Russian. Site copy is written in Russian first; other languages come later as translations.
+Plan, open tasks and decisions: `docs/ROADMAP.md` (local, not in git). The pre-launch brief is archived in `docs/archive/`.
+Talk to the user in Russian. Site copy is written in Russian first, then translated to ka and en.
 
 ## Commands
 
@@ -18,22 +18,25 @@ src/
   app.ts, entry-client.ts, entry-server.ts   app factory, hydration, SSR
   App.vue                                    shell: header, RouterView, footer
   router.ts                                  routes = pages × visible locales
-  config/          site.ts (brand, domain, phone), pages.ts (pages and per-locale slugs)
+  config/          site.ts (brand, domain, phone, geo, Google Business links), pages.ts (pages and per-locale slugs)
   types/           all interfaces and types, by topic (content.ts = shape every locale's content must match)
-  constants/       locale-independent constants: image paths and widths, header height, car SVG parts
-  utils/           pure functions without Vue: imageSources, formatPrice, padNumber, messenger links
+  constants/       locale-independent constants: image paths, srcset sizes, og images, icons, header height
+  utils/           pure functions without Vue: imageSources, ogImageUrl, formatPrice, padNumber, messengers, schema
   i18n/            locales.ts (3 locales: ru, ka, en; published flag), messages/<lang>.ts — short UI strings
-  data/            locale-independent data: prices, stages, works, order, photos
+  data/            locale-independent data: prices, servicePages (heroWork, case), blocks, works (pages, home),
+                   cases (step-by-step car stories), faq, stages, services, paintCodes
   content/<lang>/  content texts by topic; keys typed by ids from data/. Loaded with the locale, read via useContent()
                    (content/index.ts — untranslated locales fall back to ru)
   pages/           pages (…Page.vue)
   components/      shared components (BaseIcon — inline SVG icons from constants/icons.ts)
     layout/        SiteHeader, SiteFooter, SiteLogo, LangSwitcher, ContactDock (mobile), FloatingContact (desktop)
     sections/      full page sections with their own heading (…Section.vue)
-    blocks/        reusable pieces placed inside sections or pages (PriceTable, PriceHowto, InsuranceNote, PhotoLightbox, ContactSheet)
+    blocks/        reusable pieces placed inside sections or pages (PriceTable, PhotoLightbox, EstimateForm, MapEmbed…)
   composables/     useXxx
-  seo/             useSeo, hreflang
+  seo/             useSeo (title, description, og:image per page), hreflang
   styles/          _tokens.scss, _mixins.scss, _ui.scss, base.scss
+functions/api/estimate.ts   Cloudflare Pages Function: "estimate by photo" form → Telegram group
+public/images/     works/ (webp 400/800/1200), og/ (link previews, jpg 1200×630), hero/, brand/
 ```
 
 ## Order inside `<script setup>`
@@ -91,7 +94,7 @@ Do not declare interfaces, types, constants or pure functions in `.vue` files �
 
 **Images and icons**
 
-- Images go through a shared component: `srcset` 400/800/1200, `width`/`height`, `loading="lazy"` (except hero), `alt` is required.
+- Image `src`/`srcset` come from `imageSources()` (`utils/image.ts`): `srcset` 400/800/1200, `sizes` from `constants/images.ts`, `width`/`height`, `loading="lazy"` (except hero), `alt` is required.
 - `/images/*` is cached for 30 days (`public/_headers`: browsers and Cloudflare's CDN). Never overwrite a published image under the same name — visitors would keep seeing the old one for up to a month. A changed image (new photo, new crop) gets a version suffix in its base name: `wheels-gloss` → `wheels-gloss-v2` (files `wheels-gloss-v2-{400,800,1200}.webp`), then update `image` in `src/data/` and delete the old files. Images not yet deployed may be overwritten freely.
 - Icons — inline SVG with `currentColor`.
 

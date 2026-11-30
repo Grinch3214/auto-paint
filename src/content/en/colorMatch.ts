@@ -66,15 +66,17 @@ export default {
     brands: {
       toyota: {
         name: 'Toyota / Lexus',
-        where: 'Sticker on the B-pillar in the driver’s door opening.',
+        where:
+          'Sticker on the B-pillar in the driver’s door opening. On some Hyundai models, a plate under the hood.',
         label: 'C/TR: the characters before the slash',
         example: '040, 1F7, 218',
       },
       hyundai: {
         name: 'Hyundai / Kia',
-        where: 'Sticker on the B-pillar in the driver’s door opening.',
+        where:
+          'Sticker on the B-pillar in the driver’s door opening. On some Hyundai models, a plate under the hood.',
         label: 'PAINT or EXT',
-        example: 'PGU, NKA, W8',
+        example: 'PGU, NKA, SWP',
       },
       vag: {
         name: 'VW / Audi / Skoda',
@@ -128,8 +130,9 @@ export default {
       },
       chevrolet: {
         name: 'Chevrolet',
-        where: 'In the driver’s door opening; on older models, an SPID sticker in the glovebox.',
-        label: 'Code with WA or BC/CC',
+        where:
+          'SPID sticker — usually in the glovebox or on its lid, on some models in the driver’s door opening.',
+        label: 'BC/CC: WA + 4 digits or a 3-character code',
         example: 'GAZ, WA8555',
       },
       subaru: {
