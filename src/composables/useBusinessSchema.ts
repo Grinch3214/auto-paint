@@ -24,6 +24,7 @@ export function useBusinessSchema() {
       logo: `${SITE.url}/icon-512.png`,
       image: `${SITE.url}${SITE.ogImage}`,
       hasMap: SITE.mapsUrl,
+      sameAs: SITE.profiles,
       address: SITE.schemaAddress,
       geo: SITE.geo,
       openingHours: SITE.openingHours,

@@ -1,5 +1,5 @@
 // Бренд AutoAtelier, домен autoatelier.ge. Телефон — для звонков и WhatsApp; Telegram только как группа для заявок с сайта
-const GEO = { latitude: 41.61517, longitude: 41.61976 } as const
+const GEO = { latitude: 41.61509, longitude: 41.61972 } as const
 
 // Карточка Google Business: CID — для ссылки и встроенной карты, Place ID — для маршрута.
 // Маршрут по тексту адреса уводит к соседям (Okey Motors); формат api=1 понимает и приложение на телефоне
@@ -36,5 +36,7 @@ export const SITE = {
   mapsRouteUrl: `https://www.google.com/maps/dir/?api=1&destination=AutoAtelier&destination_place_id=${GOOGLE_PLACE.placeId}`,
   /** встраиваемая карта без API-ключа; грузится только по кнопке на /kontakty */
   mapsEmbedUrl: `https://maps.google.com/maps?cid=${GOOGLE_PLACE.cid}&output=embed`,
+  /** профили точки на других площадках — для sameAs в разметке; новую площадку дописываем сюда */
+  profiles: [`https://maps.google.com/?cid=${GOOGLE_PLACE.cid}`],
   copyrightYear: 2026,
 } as const
