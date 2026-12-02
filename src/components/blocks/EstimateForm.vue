@@ -34,7 +34,7 @@ async function submit() {
   photos.value.forEach((p, i) => data.append('photos', p.blob, `photo-${i + 1}.jpg`))
   data.append('text', text.value.trim())
   data.append('phone', phone.value.international)
-  data.append('page', window.location.pathname)
+  data.append('page', window.location.pathname + window.location.search)
   data.append('website', website.value)
 
   status.value = 'sending'

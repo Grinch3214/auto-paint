@@ -13,6 +13,9 @@ const MAX_PHOTOS = 5
 const MAX_PHOTO_SIZE = 3 * 1024 * 1024
 const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_TEXT = 800
+/** заявок с одного IP за RATE_WINDOW секунд; лишние отбрасываем. Клиент шлёт одну-две */
+const RATE_LIMIT = 3
+const RATE_WINDOW = 600
 const ALLOWED_ORIGINS = [
   /^https:\/\/autoatelier\.ge$/,
   /\.pages\.dev$/,
@@ -55,6 +58,25 @@ function buildCaption(phone: string, text: string, page: string, photos: number)
   return lines.filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n')
 }
 
+/**
+ * Счётчик заявок с IP в edge-кеше. Свой в каждом дата-центре и не атомарный — против одного
+ * скрипта хватает. Работает только на своём домене (у *.pages.dev кеша нет), превью не ограничены.
+ */
+async function isOverLimit(request: Request): Promise<boolean> {
+  const ip = request.headers.get('cf-connecting-ip')
+  if (!ip) return false
+  const cache = (caches as unknown as { default: Cache }).default
+  const key = new Request(
+    `${new URL(request.url).origin}/__estimate-rate/${encodeURIComponent(ip)}`,
+  )
+  const count = Number((await (await cache.match(key))?.text()) ?? 0) + 1
+  await cache.put(
+    key,
+    new Response(String(count), { headers: { 'cache-control': `max-age=${RATE_WINDOW}` } }),
+  )
+  return count > RATE_LIMIT
+}
+
 async function telegram(env: Env, method: string, body: FormData): Promise<boolean> {
   const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, {
     method: 'POST',
@@ -79,8 +101,20 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
     return json({ ok: false }, 400)
   }
 
-  // поле-ловушка: человек его не видит; бот заполнил — делаем вид, что всё хорошо
-  if (String(form.get('website') ?? '').trim()) return json({ ok: true })
+  // скрипты мимо формы отбрасываем молча: отвечаем «ок», чтобы не подсказать, какая проверка сработала.
+  // website — скрытое поле-ловушка; page форма заполняет сама (путь страницы), скрипт обычно не шлёт
+  const rawPage = String(form.get('page') ?? '')
+  const drop = String(form.get('website') ?? '').trim()
+    ? 'honeypot'
+    : !rawPage.startsWith('/')
+      ? 'no page'
+      : (await isOverLimit(request))
+        ? 'rate limit'
+        : ''
+  if (drop) {
+    console.log('estimate dropped:', drop, request.headers.get('cf-connecting-ip'))
+    return json({ ok: true })
+  }
 
   const phone = String(form.get('phone') ?? '')
     .trim()
@@ -88,7 +122,7 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
   const text = String(form.get('text') ?? '')
     .trim()
     .slice(0, MAX_TEXT)
-  const page = String(form.get('page') ?? '').slice(0, 120)
+  const page = rawPage.slice(0, 120)
   const photos = form
     .getAll('photos')
     .filter((p): p is File => p instanceof File && p.size > 0)
