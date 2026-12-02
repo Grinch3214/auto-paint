@@ -35,7 +35,9 @@ src/
   composables/     useXxx
   seo/             useSeo (title, description, og:image per page), hreflang
   styles/          _tokens.scss, _mixins.scss, _ui.scss, base.scss
-functions/api/estimate.ts   Cloudflare Pages Function: "estimate by photo" form → Telegram group
+functions/api/estimate.ts   Cloudflare Pages Function: "estimate by photo" form → Telegram group.
+                            Spam is dropped silently (`{ ok: true }` + console.log, nothing to Telegram):
+                            honeypot `website` filled, `page` not starting with `/`, > 3 requests per IP / 10 min
 public/images/     works/ (webp 400/800/1200), og/ (link previews, jpg 1200×630), hero/, brand/
 ```
 
