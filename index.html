@@ -9,6 +9,33 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!--head-tags-->
+    <script>
+      if (/^(www\.)?autoatelier\.ge$/.test(location.hostname)) {
+        window.dataLayer = window.dataLayer || []
+        window.gtag = function () {
+          dataLayer.push(arguments)
+        }
+        gtag('js', new Date())
+        window.addEventListener('load', function () {
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TZR7GCC7'
+          document.head.appendChild(s)
+        })
+        var conversion = function (label) {
+          gtag('event', 'conversion', { send_to: 'AW-18582935635/' + label })
+        }
+        document.addEventListener(
+          'click',
+          function (e) {
+            if (!e.target.closest) return
+            if (e.target.closest('a[href^="tel:"]')) conversion('hvxTCImk58MdENOwhJ1F')
+            else if (e.target.closest('a[href^="https://wa.me/"]')) conversion('e6NNCIyk58MdENOwhJ1F')
+          },
+          true,
+        )
+      }
+    </script>
   </head>
   <body>
     <div id="app"><!--app-html--></div>
