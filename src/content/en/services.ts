@@ -17,6 +17,11 @@ export default {
       text: 'Door, fender, hood or bumper. We match the color so the panel looks the same as the ones next to it.',
       fits: 'after an accident (with dent repair), after replacement or scratches',
     },
+    bumperPaint: {
+      title: 'Bumper painting',
+      text: 'Plastic welding of cracked bumpers, spot repair of scuffed corners and scratches, painting new bumpers to match the body.',
+      fits: 'cracks, chips, parking scratches',
+    },
     spotRepair: {
       title: 'Spot repair',
       text: 'A chip or scratch on a small area: we paint only the damage and blend it in, not the whole panel.',

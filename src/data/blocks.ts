@@ -12,6 +12,12 @@ export const SERVICE_BLOCKS: readonly ServiceBlock[] = [
   { id: 'sill', prices: ['sillMetal', 'sillPlastic'] },
   { id: 'small', prices: ['mirrorCover', 'doorHandle', 'moldings', 'spoiler'] },
 
+  { id: 'bumperPaint', prices: ['bumper'] },
+  { id: 'bumperPlastic', prices: ['bodyBumperRepair', 'bodyBumperStraighten'] },
+  { id: 'bumperLocal', prices: ['spotArea', 'spotScratch'] },
+  { id: 'bumperNew' },
+  { id: 'bumperSensors', prices: ['parkingSensors', 'moldings'] },
+
   { id: 'fullWhen' },
   { id: 'fullOpenings' },
   { id: 'fullColorChange' },

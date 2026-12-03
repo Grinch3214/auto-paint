@@ -4,6 +4,7 @@ import type { PriceItemId } from './prices'
 export type ServiceId =
   | 'fullPaint'
   | 'panelPaint'
+  | 'bumperPaint'
   | 'spotRepair'
   | 'wheelPaint'
   | 'bodyRepair'

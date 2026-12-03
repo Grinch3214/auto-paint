@@ -31,6 +31,10 @@ export type FaqId =
   | 'filmOnRepaint'
   | 'filmCare'
   | 'fabricInterior'
+  | 'bumperRepairOrReplace'
+  | 'bumperPrice'
+  | 'bumperLocal'
+  | 'bumperPeel'
 
 export interface FaqEntry {
   question: string

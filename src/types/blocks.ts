@@ -9,6 +9,12 @@ export type BlockId =
   | 'roof'
   | 'sill'
   | 'small'
+  // бампер
+  | 'bumperPaint'
+  | 'bumperPlastic'
+  | 'bumperLocal'
+  | 'bumperNew'
+  | 'bumperSensors'
   // полная покраска
   | 'fullWhen'
   | 'fullOpenings'

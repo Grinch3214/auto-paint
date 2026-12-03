@@ -25,8 +25,21 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
     prices: ['bumper', 'hood', 'frontFender', 'door', 'roof'],
     blocks: ['bumper', 'hood', 'fender', 'door', 'roof', 'sill', 'small'],
     stages: ['inspection', 'repair', 'filler', 'primer', 'colorMatch', 'paintBooth'],
-    related: ['spotRepair', 'wheelPaint', 'colorMatch'],
+    related: ['bumperPaint', 'spotRepair', 'colorMatch'],
     faq: ['price', 'singlePart', 'colorMatch', 'bodyRepair', 'insurance'],
+  },
+  bumperPaint: {
+    blocks: ['bumperPlastic', 'bumperPaint', 'bumperLocal', 'bumperNew', 'bumperSensors'],
+    stages: ['inspection', 'disassembly', 'filler', 'primer', 'colorMatch', 'paintBooth'],
+    related: ['panelPaint', 'spotRepair', 'bodyRepair'],
+    faq: [
+      'bumperRepairOrReplace',
+      'bumperPrice',
+      'bumperLocal',
+      'bumperPeel',
+      'colorMatch',
+      'photoEstimate',
+    ],
   },
   spotRepair: {
     prices: ['spotChip', 'spotArea', 'spotScratch'],
@@ -48,7 +61,7 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
     heroWork: 'frameDoors',
     blocks: ['dents', 'frame', 'welding', 'sills', 'plastic', 'rustproofing'],
     stages: STAGES,
-    related: ['panelPaint', 'fullPaint', 'spotRepair'],
+    related: ['panelPaint', 'bumperPaint', 'fullPaint'],
     faq: ['bodyRepairOnly', 'bodyFrameWhen', 'bodySillsRust', 'bodyRepair', 'insurance'],
   },
   polishing: {

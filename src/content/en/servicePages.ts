@@ -97,6 +97,34 @@ export default {
         'a faded panel that no longer matches',
       ],
     },
+    bumperPaint: {
+      seoTitle: 'Bumper painting and repair in Batumi — {BRAND}',
+      seoDescription:
+        'Bumper painting in Batumi: front and rear, new or repaired. Plastic welding of cracked bumpers, spot repair of corners, prices "from" on the website.',
+      h1: 'Bumper painting and repair',
+      lead: 'We paint and repair plastic bumpers: weld cracks, restore broken mounts, fix scratches and chips. A new bumper after replacement is painted to match the body, with the colour matched by VIN and against your car.',
+      blocks: {
+        tape: 'by type of work',
+        title: 'What we do with bumpers',
+        lead: 'Prices "from" are per bumper. The total depends on the damage and the colour: we give the exact price from photos or after an inspection.',
+      },
+      includes: [
+        'bumper inspection and estimate before work starts',
+        'removing and refitting the bumper',
+        'welding cracks and restoring mounts',
+        'straightening dented plastic',
+        'plastic filler, primer and sanding',
+        'colour matching by VIN and against the car',
+        'base coat and clear coat in the booth, polishing',
+      ],
+      cases: [
+        'a crack or a broken corner after parking',
+        'a bumper cracked in an accident and you would rather not replace it',
+        'scratches and scuffs all over the bumper',
+        'a new or used bumper after replacement',
+        'the bumper is a different shade from the body',
+      ],
+    },
     spotRepair: {
       seoTitle: 'Car Spot Repair in Batumi: Chips and Scratches — {BRAND}',
       seoDescription:

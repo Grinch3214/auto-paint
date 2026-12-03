@@ -32,6 +32,12 @@ export const PAGES: readonly PageDef[] = [
     props: { id: 'panelPaint' },
   },
   {
+    id: 'bumperPaint',
+    slugs: { ru: 'pokraska-bampera', ka: 'bamperis-sheghebva', en: 'bumper-painting' },
+    component: servicePage,
+    props: { id: 'bumperPaint' },
+  },
+  {
     id: 'spotRepair',
     slugs: { ru: 'lokalnaya-pokraska', ka: 'lokaluri-sheghebva', en: 'spot-repair' },
     component: servicePage,

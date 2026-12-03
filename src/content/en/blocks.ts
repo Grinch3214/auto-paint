@@ -30,6 +30,26 @@ export default {
       title: 'Small parts',
       text: 'Mirror covers, handles, moldings, spoilers. Painted in the body color or a contrast, for example gloss black.',
     },
+    bumperPlastic: {
+      title: 'Plastic bumper repair and welding',
+      text: 'A crack, a torn-off mount or a broken corner does not always mean a new part. We check the marking on the back to identify the plastic, most often PP or ABS, and weld the crack with a rod of the same material. We restore broken mounting tabs, straighten dented plastic, level it with plastic filler and paint it.',
+    },
+    bumperPaint: {
+      title: 'Painting the whole bumper',
+      text: 'We paint the whole front or rear bumper when there is a lot of damage or after welding. We remove the bumper, wash, degrease and sand it, apply plastic primer, paint it in the body colour and clear-coat it in the paint booth. An old bumper needs more preparation, so it costs more than a new one.',
+    },
+    bumperLocal: {
+      title: 'Spot repair on a bumper',
+      text: 'If only a corner is scuffed or there is a parking scratch, the whole bumper does not need painting. We restore the finish on the damaged area and blend it in so the edge of the repair does not stand out. This works when the plastic is intact and the damage is small.',
+    },
+    bumperNew: {
+      title: 'Painting a new bumper',
+      text: 'A new bumper arrives in transport primer, a used one in someone else\'s colour. We prepare it the way plastic needs: wash, degrease, sand and prime, then match the colour by VIN and against your car so it does not differ from the fenders and the hood. The price is the bumper painting price, "New" column.',
+    },
+    bumperSensors: {
+      title: 'Parking sensors and trims',
+      text: 'Before painting we remove the parking sensors, trims and mouldings. Sensors are painted in the bumper colour so they blend in, then refitted.',
+    },
     fullWhen: {
       title: 'When a full respray makes sense',
       text: 'A full respray is better value when there is damage across the whole body: faded clear coat on the roof and hood, chips on every side, traces of poor earlier repaints. If the problem is on one or two panels, painting just those is cheaper, and we will tell you so at the inspection.',

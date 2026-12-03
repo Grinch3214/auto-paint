@@ -165,5 +165,25 @@ export default {
       answer:
         'Right now we clean leather interiors: all seats from {leatherSeats} GEL, all the leather in the cabin from {leatherFull} GEL. For fabric interiors, message us and we will advise.',
     },
+    bumperRepairOrReplace: {
+      question: 'My bumper is cracked: repair or replace?',
+      answer:
+        'Usually repair. Cracks, torn-off mounts and broken corners are restored by plastic welding: it costs less than a new bumper, and the part stays original and fits its own gaps. Replacing makes sense if the plastic has crumbled over a large area or the bumper is made of plastic that cannot be welded. We will tell you which is better for your car from photos. Repair and welding from {bodyBumperRepair} GEL, bumper painting from {bumper}.',
+    },
+    bumperPrice: {
+      question: 'How much does bumper painting cost in Batumi?',
+      answer:
+        'Painting the whole bumper starts at {bumper} GEL. Crack repair and welding from {bodyBumperRepair}, spot repair of a corner or a scratch from {spotArea}, painting parking sensors from {parkingSensors}. The total depends on the damage, the colour and whether the bumper is new or old. We give the exact price from photos and agree it before work starts.',
+    },
+    bumperLocal: {
+      question: 'Can you paint just part of a bumper?',
+      answer:
+        'Yes, if the plastic is intact and the damage is small, for example a scuffed corner or a parking scratch. We paint only that area and blend it in. If there are scratches all over or the bumper has been welded, it is neater to paint the whole bumper.',
+    },
+    bumperPeel: {
+      question: 'Why does paint peel off some bumpers?',
+      answer:
+        'Because of the preparation. A bumper flexes, and regular primer does not hold well on plastic: if the part is not degreased, sanded and primed with plastic primer, the paint cracks and lifts over time. That is why we prepare every bumper the way plastic needs, not like a metal panel.',
+    },
   },
 } satisfies Content['faq']

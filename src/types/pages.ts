@@ -4,6 +4,7 @@ import type { Locale } from './i18n'
 export type ServicePageId =
   | 'fullPaint'
   | 'panelPaint'
+  | 'bumperPaint'
   | 'spotRepair'
   | 'wheelPaint'
   | 'bodyRepair'
