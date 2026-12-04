@@ -89,6 +89,10 @@ const channels = computed(() => [
           <BaseIcon name="pin" />
           {{ text.visit.route }}
         </a>
+        <a class="btn btn--ghost" :href="SITE.wazeUrl" target="_blank" rel="noopener">
+          <BaseIcon name="navigation" />
+          {{ t((m) => m.contactInfo.wazeRoute) }}
+        </a>
         <a class="btn btn--ghost" :href="phoneLink(SITE.phone)">
           <BaseIcon name="phone" />
           {{ t((m) => m.contactInfo.call) }}

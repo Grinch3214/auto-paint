@@ -45,6 +45,8 @@ const ru = {
     hoursOff: 'Вс — выходной',
     whatsapp: 'Написать в WhatsApp',
     maps: 'Открыть в Google Maps',
+    waze: 'Открыть в Waze',
+    wazeRoute: 'Маршрут в Waze',
     call: 'Позвонить',
     mapTitle: 'Карта: AutoAtelier, ул. Кахабери, 35а, Батуми',
   },

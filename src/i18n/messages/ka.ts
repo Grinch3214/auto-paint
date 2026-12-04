@@ -46,6 +46,8 @@ const ka: Messages = {
     hoursOff: 'კვირა — დასვენების დღე',
     whatsapp: 'მოგვწერეთ WhatsApp-ში',
     maps: 'გახსნა Google Maps-ში',
+    waze: 'გახსნა Waze-ში',
+    wazeRoute: 'მარშრუტი Waze-ში',
     call: 'დარეკვა',
     mapTitle: 'რუკა: AutoAtelier, კახაბრის ქ. 35ა, ბათუმი',
   },

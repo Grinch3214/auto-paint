@@ -34,9 +34,8 @@ export const SITE = {
   ogImage: '/og-image.png',
   mapsUrl: `https://maps.google.com/?cid=${GOOGLE_PLACE.cid}`,
   mapsRouteUrl: `https://www.google.com/maps/dir/?api=1&destination=AutoAtelier&destination_place_id=${GOOGLE_PLACE.placeId}`,
-  /** встраиваемая карта без API-ключа; грузится только по кнопке на /kontakty */
+  wazeUrl: `https://waze.com/ul?ll=${GEO.latitude},${GEO.longitude}&navigate=yes`,
   mapsEmbedUrl: `https://maps.google.com/maps?cid=${GOOGLE_PLACE.cid}&output=embed`,
-  /** профили точки на других площадках — для sameAs в разметке; новую площадку дописываем сюда */
   profiles: [`https://maps.google.com/?cid=${GOOGLE_PLACE.cid}`],
   copyrightYear: 2026,
 } as const
