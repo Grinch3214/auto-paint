@@ -112,5 +112,11 @@ export default {
     ozone: 'Озонирование салона',
     antiRainWindshield: 'Антидождь на лобовое стекло',
     antiRainAll: 'Антидождь на все стёкла, включая люк',
+    soundDoors: 'Шумоизоляция дверей',
+    soundFloor: 'Шумоизоляция пола',
+    soundArches: 'Шумоизоляция арок',
+    soundRoof: 'Шумоизоляция крыши',
+    soundTrunk: 'Шумоизоляция багажника',
+    soundFull: 'Шумоизоляция всего салона',
   },
 } satisfies Content['prices']

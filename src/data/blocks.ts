@@ -82,4 +82,8 @@ export const SERVICE_BLOCKS: readonly ServiceBlock[] = [
   { id: 'leather', prices: ['leatherSeats', 'leatherFull'] },
   { id: 'flood', prices: ['floodDrying', 'ozone'] },
   { id: 'antiRain', prices: ['antiRainWindshield', 'antiRainAll'] },
+  {
+    id: 'soundproofing',
+    prices: ['soundDoors', 'soundFloor', 'soundArches', 'soundRoof', 'soundTrunk', 'soundFull'],
+  },
 ]

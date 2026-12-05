@@ -82,8 +82,16 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
       'leather',
       'flood',
       'antiRain',
+      'soundproofing',
     ],
     related: ['polishing', 'fullPaint', 'panelPaint'],
-    faq: ['paintOrFilm', 'filmOnRepaint', 'filmCare', 'fabricInterior', 'photoEstimate'],
+    faq: [
+      'paintOrFilm',
+      'filmOnRepaint',
+      'filmCare',
+      'fabricInterior',
+      'soundproofingStart',
+      'photoEstimate',
+    ],
   },
 }

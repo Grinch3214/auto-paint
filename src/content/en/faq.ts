@@ -165,6 +165,11 @@ export default {
       answer:
         'Right now we clean leather interiors: all seats from {leatherSeats} GEL, all the leather in the cabin from {leatherFull} GEL. For fabric interiors, message us and we will advise.',
     },
+    soundproofingStart: {
+      question: 'Where should sound deadening start?',
+      answer:
+        'Most noise comes from below, from the tires and the road, so the floor and wheel arches make the biggest difference. Doors help if traffic noise bothers you or you want the music to sound better. The roof is worth it if the drumming of rain annoys you. You do not have to do everything at once: start with the main zones and add the rest later.',
+    },
     bumperRepairOrReplace: {
       question: 'My bumper is cracked: repair or replace?',
       answer:

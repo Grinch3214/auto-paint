@@ -99,6 +99,12 @@ export type PriceItemId =
   | 'ozone'
   | 'antiRainWindshield'
   | 'antiRainAll'
+  | 'soundDoors'
+  | 'soundFloor'
+  | 'soundArches'
+  | 'soundRoof'
+  | 'soundTrunk'
+  | 'soundFull'
 
 export interface PriceItem {
   id: PriceItemId

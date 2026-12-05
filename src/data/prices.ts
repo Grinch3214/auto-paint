@@ -155,6 +155,12 @@ export const PRICE_GROUPS: readonly PriceGroup[] = [
       { id: 'ozone', single: 50 },
       { id: 'antiRainWindshield', single: 75 },
       { id: 'antiRainAll', single: 150 },
+      { id: 'soundDoors', ask: true },
+      { id: 'soundFloor', ask: true },
+      { id: 'soundArches', ask: true },
+      { id: 'soundRoof', ask: true },
+      { id: 'soundTrunk', ask: true },
+      { id: 'soundFull', ask: true },
     ],
   },
 ]

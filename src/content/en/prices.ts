@@ -112,5 +112,11 @@ export default {
     ozone: 'Interior ozone treatment',
     antiRainWindshield: 'Rain repellent, windshield',
     antiRainAll: 'Rain repellent, all glass including sunroof',
+    soundDoors: 'Sound deadening: doors',
+    soundFloor: 'Sound deadening: floor',
+    soundArches: 'Sound deadening: wheel arches',
+    soundRoof: 'Sound deadening: roof',
+    soundTrunk: 'Sound deadening: trunk',
+    soundFull: 'Sound deadening: whole cabin',
   },
 } satisfies Content['prices']

@@ -112,5 +112,11 @@ export default {
     ozone: 'სალონის ოზონირება',
     antiRainWindshield: 'ანტიწვიმა საქარე მინაზე',
     antiRainAll: 'ანტიწვიმა ყველა მინაზე, ლუკის ჩათვლით',
+    soundDoors: 'ხმის იზოლაცია: კარები',
+    soundFloor: 'ხმის იზოლაცია: იატაკი',
+    soundArches: 'ხმის იზოლაცია: თაღები',
+    soundRoof: 'ხმის იზოლაცია: სახურავი',
+    soundTrunk: 'ხმის იზოლაცია: საბარგული',
+    soundFull: 'მთელი სალონის ხმის იზოლაცია',
   },
 } satisfies Content['prices']

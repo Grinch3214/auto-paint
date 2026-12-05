@@ -53,6 +53,7 @@ export type BlockId =
   | 'leather'
   | 'flood'
   | 'antiRain'
+  | 'soundproofing'
 
 export interface ServiceBlock {
   id: BlockId

@@ -31,6 +31,7 @@ export type FaqId =
   | 'filmOnRepaint'
   | 'filmCare'
   | 'fabricInterior'
+  | 'soundproofingStart'
   | 'bumperRepairOrReplace'
   | 'bumperPrice'
   | 'bumperLocal'

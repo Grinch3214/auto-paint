@@ -178,5 +178,9 @@ export default {
       title: 'Rain repellent for glass',
       text: 'A water-repellent coating: water beads up and runs off the glass on its own at speed, so you see the road better in the rain. We treat just the windshield or all the glass, including the sunroof.',
     },
+    soundproofing: {
+      title: 'Sound deadening',
+      text: 'We remove the trim and apply two layers to the metal. The first is vibration damping: heavy mastic sheets that stop the panels from droning and rattling. The second is a soft sound-absorbing material that cuts tire, road and wind noise. We do doors, floor, wheel arches, roof and trunk, zone by zone or the whole cabin. Afterwards the doors close with a solid thud and the stock audio sounds cleaner: rattles go away and the bass comes through. Finally we reassemble the interior and check that everything works. The price depends on the car and the zones; we quote after an inspection.',
+    },
   },
 } satisfies Content['blocks']
