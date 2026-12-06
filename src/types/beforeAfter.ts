@@ -1,6 +1,5 @@
 export type PairId = 'wheels'
 
-/** два кадра одной вещи с одной точки: файлы public/images/<folder>/<name>-<ширина>.webp */
 export interface BeforeAfterPair {
   folder: string
   before: string

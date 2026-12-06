@@ -57,7 +57,6 @@ export interface PriceColumn {
 export interface PricesContent {
   title: string
   intro: string
-  /** ссылка с главной на полную таблицу */
   allPrices: string
   partHeader: string
   priceHeader: string
@@ -145,7 +144,6 @@ export interface VisitContent extends SectionHeading {
 
 export interface ServicePageText extends PageIntro {
   photoCaption?: string
-  /** заголовок блока разделов, если у страницы есть blocks */
   blocks?: SectionHeading
   includes: readonly string[]
   cases: readonly string[]
@@ -176,7 +174,6 @@ export interface ServicePagesContent {
   items: Record<ServicePageId, ServicePageText>
 }
 
-/** Начало отдельной страницы: SEO и hero. {BRAND} в seoTitle подставляется */
 export interface PageIntro {
   seoTitle: string
   seoDescription: string
@@ -244,12 +241,10 @@ export interface PrivacySection {
   title: string
   paragraphs?: readonly string[]
   items?: readonly string[]
-  /** абзацы после списка */
   after?: readonly string[]
 }
 
 export interface PrivacyPageContent extends PageIntro {
-  /** «Редакция от …» */
   updated: string
   sections: readonly PrivacySection[]
 }
