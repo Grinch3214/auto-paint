@@ -42,6 +42,7 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
     ],
   },
   spotRepair: {
+    heroWork: 'outlanderBaseCoat',
     prices: ['spotChip', 'spotArea', 'spotScratch'],
     blocks: ['spotPolishOrPaint', 'spotChips', 'spotScratches', 'spotLimits'],
     stages: ['inspection', 'filler', 'primer', 'colorMatch', 'paintBooth'],

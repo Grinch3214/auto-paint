@@ -48,6 +48,26 @@ export default {
       alt: 'Задний борт Chevrolet Silverado после рихтовки и покраски',
       tag: 'задний борт',
     },
+    outlanderScratch: {
+      alt: 'Царапины на задней двери чёрного Mitsubishi Outlander до покраски',
+      tag: 'дверь · царапины',
+    },
+    outlanderPainting: {
+      alt: 'Маляр красит заднюю дверь Mitsubishi Outlander в покрасочной камере',
+      tag: 'покраска в камере',
+    },
+    outlanderGloss: {
+      alt: 'Задняя дверь Mitsubishi Outlander после лака: чёрный глянец',
+      tag: 'дверь · глянец',
+    },
+    outlanderRepairZone: {
+      alt: 'Зона ремонта у арки на задней двери Mitsubishi Outlander перед покраской',
+      tag: 'зона ремонта',
+    },
+    outlanderBaseCoat: {
+      alt: 'Маляр наносит базу у арки задней двери Mitsubishi Outlander',
+      tag: 'база · переход',
+    },
     polishPad: {
       alt: 'Полировальная машинка с поролоновым кругом на оранжевом кузове',
       tag: 'полировка',

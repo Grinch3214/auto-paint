@@ -42,6 +42,26 @@ export default {
       alt: 'Chevrolet Silverado tailgate after straightening and paint',
       tag: 'tailgate',
     },
+    outlanderScratch: {
+      alt: 'Scratches on the rear door of a black Mitsubishi Outlander before paint',
+      tag: 'door · scratches',
+    },
+    outlanderPainting: {
+      alt: 'Painter spraying the rear door of a Mitsubishi Outlander in the paint booth',
+      tag: 'paint booth',
+    },
+    outlanderGloss: {
+      alt: 'Mitsubishi Outlander rear door after clear coat: black gloss',
+      tag: 'door · gloss',
+    },
+    outlanderRepairZone: {
+      alt: 'Repair area by the wheel arch on a Mitsubishi Outlander rear door before paint',
+      tag: 'repair area',
+    },
+    outlanderBaseCoat: {
+      alt: 'Painter applying base coat by the arch of a Mitsubishi Outlander rear door',
+      tag: 'base coat · blend',
+    },
     polishPad: {
       alt: 'Polisher with a foam pad on an orange body',
       tag: 'polishing',

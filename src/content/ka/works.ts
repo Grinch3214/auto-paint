@@ -48,6 +48,26 @@ export default {
       alt: 'Chevrolet Silverado-ს უკანა ბორტი გასწორებისა და შეღებვის შემდეგ',
       tag: 'უკანა ბორტი',
     },
+    outlanderScratch: {
+      alt: 'ნაკაწრები შავი Mitsubishi Outlander-ის უკანა კარზე შეღებვამდე',
+      tag: 'კარი · ნაკაწრები',
+    },
+    outlanderPainting: {
+      alt: 'მღებავი Mitsubishi Outlander-ის უკანა კარს სამღებრო კამერაში ღებავს',
+      tag: 'შეღებვა კამერაში',
+    },
+    outlanderGloss: {
+      alt: 'Mitsubishi Outlander-ის უკანა კარი ლაქის შემდეგ: შავი პრიალა',
+      tag: 'კარი · პრიალა',
+    },
+    outlanderRepairZone: {
+      alt: 'სარემონტო უბანი თაღთან Mitsubishi Outlander-ის უკანა კარზე შეღებვამდე',
+      tag: 'სარემონტო უბანი',
+    },
+    outlanderBaseCoat: {
+      alt: 'მღებავი Mitsubishi Outlander-ის უკანა კარზე, თაღთან, ბაზას უსვამს',
+      tag: 'ბაზა · გადასვლა',
+    },
     polishPad: {
       alt: 'საპრიალებელი მანქანა ღრუბლის დისკით ნარინჯისფერ ძარაზე',
       tag: 'პოლირება',
