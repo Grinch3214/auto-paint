@@ -8,6 +8,10 @@ const GOOGLE_PLACE = {
   placeId: 'ChIJke80ECGPZ0ARRIWiXiLno5Y',
 } as const
 
+export const SEASON = {
+  newYearHat: true,
+} as const
+
 export const SITE = {
   url: 'https://autoatelier.ge', // без слэша на конце
   brand: 'AutoAtelier',
