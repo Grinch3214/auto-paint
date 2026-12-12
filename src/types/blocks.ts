@@ -28,7 +28,6 @@ export type BlockId =
   // полировка
   | 'polishBody'
   | 'headlights'
-  | 'glass'
   | 'preSale'
   // кузовной ремонт
   | 'dents'

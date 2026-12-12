@@ -68,7 +68,7 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
   polishing: {
     heroWork: 'polishDoors',
     prices: ['polishPanel', 'polishLight', 'polishDeep'],
-    blocks: ['polishBody', 'headlights', 'glass', 'preSale'],
+    blocks: ['polishBody', 'headlights', 'preSale'],
     related: ['detailing', 'spotRepair', 'panelPaint'],
     faq: ['polishScratches', 'headlights', 'polishHowOften', 'photoEstimate', 'polishing'],
   },

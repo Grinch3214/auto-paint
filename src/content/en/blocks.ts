@@ -90,10 +90,6 @@ export default {
       title: 'Headlight polishing',
       text: 'Cloudy, yellowed plastic headlights give less light and make a car look older. Polishing removes the hazy outer layer and makes them clear again. If a headlight has condensation inside or is cracked, polishing will not help, and we will tell you at the inspection.',
     },
-    glass: {
-      title: 'Glass polishing',
-      text: 'We remove fine scratches and wiper marks from the windshield and side windows and restore clarity. Deep scratches that catch a fingernail and chips cannot be polished out.',
-    },
     dents: {
       title: 'Dent repair and pulling',
       text: 'We remove dents on doors, fenders, hood and roof: pushing them out from inside or pulling from outside, then leveling the surface. After dent repair the panel is primed and painted, so the metal does not rust and the repair cannot be seen.',
@@ -175,8 +171,8 @@ export default {
       text: 'Has the car been in water, or did water leak in through the sunroof or seals? A damp interior soon starts to smell and mold grows under the carpet. We dry the interior, and ozone treatment kills mold, germs and odors. We price the drying after an inspection: it depends on how much water got in and whether the interior has to come apart.',
     },
     antiRain: {
-      title: 'Rain repellent for glass',
-      text: 'A water-repellent coating: water beads up and runs off the glass on its own at speed, so you see the road better in the rain. We treat just the windshield or all the glass, including the sunroof.',
+      title: 'Water spots and rain repellent',
+      text: 'We clean water spots off the glass: the whitish stains and streaks from hard water that a car wash will not remove. Then we apply rain repellent: water beads up and runs off the glass on its own at speed, so you see the road better in the rain. Rain repellent goes on the windshield only or on all the glass, including the sunroof. We do not polish glass, so this will not remove scratches or wiper marks.',
     },
     soundproofing: {
       title: 'Sound deadening',

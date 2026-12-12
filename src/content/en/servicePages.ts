@@ -211,15 +211,15 @@ export default {
       ],
     },
     polishing: {
-      seoTitle: 'Car Body, Headlight and Glass Polishing in Batumi — {BRAND}',
+      seoTitle: 'Car Body and Headlight Polishing in Batumi — {BRAND}',
       seoDescription:
-        'Car polishing in Batumi: body (light and deep), headlights and glass. We remove car wash swirls, scratches, holograms and haze to restore gloss and clarity. Any car welcome.',
-      h1: 'Body, headlight and glass polishing',
-      lead: 'We bring back gloss to the body and clarity to headlights and glass: removing car wash swirls, holograms, dullness and haze. We polish any car, not only after our paint jobs.',
+        'Car polishing in Batumi: body (light and deep) and headlights. We remove car wash swirls, scratches, holograms and haze to restore gloss and clarity. Any car welcome.',
+      h1: 'Body and headlight polishing',
+      lead: 'We bring back gloss to the body and clarity to headlights: removing car wash swirls, holograms, dullness and haze. We polish any car, not only after our paint jobs.',
       blocks: {
         tape: 'types of polishing',
         title: 'What we polish',
-        lead: 'Body, headlights and glass, on any car. After our paint job, polishing the panel is included in the price.',
+        lead: 'Body and headlights, on any car. After our paint job, polishing the panel is included in the price.',
       },
       includes: [
         'inspection of the finish under a lamp',
@@ -227,23 +227,21 @@ export default {
         'light polish: swirls and car wash marks',
         'deep abrasive polish: scratches and holograms',
         'headlight polishing: haze and yellowing',
-        'glass polishing: wiper marks and fine scratches',
         'finishing polish and a check under lamps',
       ],
       cases: [
         'dull, matte-looking paint',
         'swirls and scratches from car washes',
         'cloudy or yellowed headlights',
-        'wiper marks on the windshield',
         'before selling the car',
       ],
     },
     detailing: {
       seoTitle: 'Car Detailing in Batumi: PPF, Leather Cleaning, Rain Repellent — {BRAND}',
       seoDescription:
-        'Car detailing in Batumi: paint protection film (PPF), vinyl wraps, headlight tint and protection, leather interior cleaning, drying after flooding, ozone treatment, rain repellent and sound deadening.',
+        'Car detailing in Batumi: paint protection film (PPF), vinyl wraps, headlight tint and protection, leather interior cleaning, drying after flooding, ozone treatment, water spot removal from glass, rain repellent and sound deadening.',
       h1: 'Detailing: protection film, lights and interior',
-      lead: 'We protect paint with PPF, change the color with vinyl, tint headlights, clean leather interiors, fit sound deadening and apply rain repellent. It fits neatly after a paint job: once a panel is painted, we protect it right here 20 days later.',
+      lead: 'We protect paint with PPF, change the color with vinyl, tint headlights, clean leather interiors, fit sound deadening, remove water spots from glass and apply rain repellent. It fits neatly after a paint job: once a panel is painted, we protect it right here 20 days later.',
       blocks: {
         tape: 'services',
         title: 'What we do',
@@ -256,7 +254,7 @@ export default {
         'wrapping the whole body or individual parts',
         'tint and clear film on headlights',
         'leather cleaning, interior drying and ozone treatment',
-        'rain repellent on glass',
+        'water spot removal and rain repellent on glass',
         'sound deadening for doors, floor, arches, roof and trunk',
       ],
       cases: [

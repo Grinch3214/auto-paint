@@ -40,8 +40,8 @@ export default {
     },
     polishing: {
       title: 'Polishing',
-      text: 'Body, headlights and glass: we remove swirl marks, holograms and haze to bring back gloss and clarity.',
-      fits: 'dull paint, cloudy headlights, wiper marks',
+      text: 'Body and headlights: we remove swirl marks, holograms and haze to bring back gloss and clarity.',
+      fits: 'dull paint, cloudy headlights, car wash swirls',
     },
     colorMatch: {
       title: 'Color matching',
@@ -50,7 +50,7 @@ export default {
     },
     detailing: {
       title: 'Detailing and film',
-      text: 'Paint protection film (PPF), vinyl, headlight tint, leather cleaning, ozone treatment and rain repellent.',
+      text: 'Paint protection film (PPF), vinyl, headlight tint, leather cleaning, ozone treatment, water spot removal and rain repellent.',
       fits: 'a new or freshly painted car, interior after water',
     },
   },

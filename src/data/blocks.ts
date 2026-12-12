@@ -30,7 +30,6 @@ export const SERVICE_BLOCKS: readonly ServiceBlock[] = [
 
   { id: 'polishBody' },
   { id: 'headlights', prices: ['polishHeadlights'] },
-  { id: 'glass', prices: ['polishGlass'] },
   { id: 'preSale', prices: ['polishPreSale'] },
 
   {
@@ -81,7 +80,7 @@ export const SERVICE_BLOCKS: readonly ServiceBlock[] = [
   { id: 'ppfCare' },
   { id: 'leather', prices: ['leatherSeats', 'leatherFull'] },
   { id: 'flood', prices: ['floodDrying', 'ozone'] },
-  { id: 'antiRain', prices: ['antiRainWindshield', 'antiRainAll'] },
+  { id: 'antiRain', prices: ['glassWaterSpots', 'antiRainWindshield', 'antiRainAll'] },
   {
     id: 'soundproofing',
     prices: ['soundDoors', 'soundFloor', 'soundArches', 'soundRoof', 'soundTrunk', 'soundFull'],
