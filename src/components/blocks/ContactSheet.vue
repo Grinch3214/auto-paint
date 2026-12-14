@@ -39,6 +39,14 @@ const items = computed(() => [
     hint: t((m) => m.contactInfo.address),
     external: true,
   },
+  {
+    key: 'waze',
+    icon: 'navigation' as const,
+    href: SITE.wazeUrl,
+    title: t((m) => m.contactInfo.wazeRoute),
+    hint: t((m) => m.contactDock.wazeHint),
+    external: true,
+  },
 ])
 </script>
 

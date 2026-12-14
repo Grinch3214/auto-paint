@@ -54,6 +54,7 @@ const ru = {
     title: 'Связаться с нами',
     whatsappHint: 'Написать или позвонить',
     route: 'Маршрут в Google Maps',
+    wazeHint: 'Навигация до нас в приложении',
   },
   footer: {
     tagline: 'покраска авто в Батуми',

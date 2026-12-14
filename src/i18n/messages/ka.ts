@@ -55,6 +55,7 @@ const ka: Messages = {
     title: 'დაგვიკავშირდით',
     whatsappHint: 'მოგვწერეთ ან დაგვირეკეთ',
     route: 'მარშრუტი Google Maps-ში',
+    wazeHint: 'ნავიგაცია ჩვენამდე აპლიკაციაში',
   },
   footer: {
     tagline: 'მანქანის შეღებვა ბათუმში',

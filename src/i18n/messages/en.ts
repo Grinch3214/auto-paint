@@ -55,6 +55,7 @@ const en: Messages = {
     title: 'Get in touch',
     whatsappHint: 'Message or call',
     route: 'Directions in Google Maps',
+    wazeHint: 'Turn-by-turn navigation to us',
   },
   footer: {
     tagline: 'car painting in Batumi',
