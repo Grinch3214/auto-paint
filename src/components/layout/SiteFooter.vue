@@ -60,6 +60,15 @@ const { pageLinks } = useNavLinks()
           <BaseIcon name="mail" />
           {{ SITE.email }}
         </a>
+        <a
+          class="footer__line footer__link"
+          :href="SITE.instagram.url"
+          target="_blank"
+          rel="noopener"
+        >
+          <BaseIcon name="instagram" />
+          {{ SITE.instagram.handle }}
+        </a>
         <a class="btn btn--small footer__btn" :href="phoneLink(SITE.phone)">
           {{ t((m) => m.contactInfo.call) }}
         </a>
