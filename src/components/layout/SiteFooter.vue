@@ -69,6 +69,15 @@ const { pageLinks } = useNavLinks()
           <BaseIcon name="instagram" />
           {{ SITE.instagram.handle }}
         </a>
+        <a
+          class="footer__line footer__link"
+          :href="SITE.telegram.url"
+          target="_blank"
+          rel="noopener"
+        >
+          <BaseIcon name="telegram" />
+          {{ SITE.telegram.handle }}
+        </a>
         <a class="btn btn--small footer__btn" :href="phoneLink(SITE.phone)">
           {{ t((m) => m.contactInfo.call) }}
         </a>

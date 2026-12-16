@@ -1,4 +1,4 @@
-// Бренд AutoAtelier, домен autoatelier.ge. Телефон — для звонков и WhatsApp; Telegram только как группа для заявок с сайта
+// Бренд AutoAtelier, домен autoatelier.ge. Телефон — для звонков и WhatsApp. Telegram: публичный @autoatelier_ge + отдельная закрытая группа для заявок с сайта
 const GEO = { latitude: 41.61509, longitude: 41.61972 } as const
 
 // Карточка Google Business: CID — для ссылки и встроенной карты, Place ID — для маршрута.
@@ -44,9 +44,14 @@ export const SITE = {
     url: 'https://www.instagram.com/autoatelier.ge/',
     handle: '@autoatelier.ge',
   },
+  telegram: {
+    url: 'https://t.me/autoatelier_ge',
+    handle: '@autoatelier_ge',
+  },
   profiles: [
     `https://maps.google.com/?cid=${GOOGLE_PLACE.cid}`,
     'https://www.instagram.com/autoatelier.ge/',
+    'https://t.me/autoatelier_ge',
   ],
   copyrightYear: 2026,
 } as const
