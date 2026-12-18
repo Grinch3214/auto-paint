@@ -18,6 +18,10 @@ export type WorkId =
   | 'outlanderGloss'
   | 'outlanderRepairZone'
   | 'outlanderBaseCoat'
+  | 'kiaBumperScrapes'
+  | 'kiaBumperPainting'
+  | 'kiaBumperGloss'
+  | 'kiaBumperAfter'
   | 'polishPad'
   | 'polishDoors'
   | 'polishReflection'
@@ -27,10 +31,7 @@ export interface Work {
   id: WorkId
   folder: string
   image: string
-  /** вертикальное фото 3:4: на телефоне плитка уже и выше, на десктопе обрезается до 4:3 */
   portrait?: boolean
-  /** на каких страницах услуг показывать это фото */
   pages?: readonly ServicePageId[]
-  /** false — только на страницах услуг, не в галерее главной */
   home?: boolean
 }

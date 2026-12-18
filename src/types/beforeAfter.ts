@@ -1,4 +1,4 @@
-export type PairId = 'wheels'
+export type PairId = 'wheels' | 'kiaBumper'
 
 export interface BeforeAfterPair {
   folder: string
