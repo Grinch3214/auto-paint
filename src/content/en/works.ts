@@ -62,6 +62,22 @@ export default {
       alt: 'Painter applying base coat by the arch of a Mitsubishi Outlander rear door',
       tag: 'base coat · blend',
     },
+    kiaBumperScrapes: {
+      alt: 'Kia Seltos front bumper before repair: deep scratches and worn paint by the fog light',
+      tag: 'bumper · before',
+    },
+    kiaBumperPainting: {
+      alt: 'Painter spraying a removed Kia Seltos bumper in the paint booth',
+      tag: 'booth painting',
+    },
+    kiaBumperGloss: {
+      alt: 'Kia Seltos bumper right after clear coat: blue gloss reflecting the booth lights',
+      tag: 'bumper · gloss',
+    },
+    kiaBumperAfter: {
+      alt: 'Kia Seltos with the bumper painted: the colour matches the body',
+      tag: 'bumper · after',
+    },
     polishPad: {
       alt: 'Polisher with a foam pad on an orange body',
       tag: 'polishing',

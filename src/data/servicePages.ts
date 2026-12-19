@@ -29,6 +29,8 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
     faq: ['price', 'singlePart', 'colorMatch', 'bodyRepair', 'insurance'],
   },
   bumperPaint: {
+    heroWork: 'kiaBumperGloss',
+    heroPair: 'kiaBumper',
     blocks: ['bumperPlastic', 'bumperPaint', 'bumperLocal', 'bumperNew', 'bumperSensors'],
     stages: ['inspection', 'disassembly', 'filler', 'primer', 'colorMatch', 'paintBooth'],
     related: ['panelPaint', 'spotRepair', 'bodyRepair'],
