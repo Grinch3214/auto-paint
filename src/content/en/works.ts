@@ -3,7 +3,7 @@ import type { Content } from '@/types/content'
 export default {
   tape: 'from our booth',
   title: 'Our work',
-  lead: 'Real cars and panels. Tap a photo to see it larger.',
+  lead: "Our customers' cars, from repair to final gloss. Tap a photo to enlarge.",
   openPhoto: 'Open photo: {alt}',
   items: {
     frameDoors: {

@@ -1,10 +1,41 @@
 import type { Work } from '@/types/works'
 
-// одинаковые плитки 4:3; на главной 6 в ряд — держим там 12 фото (home: false убирает лишние),
-// на страницах услуг 4 в ряд; порядок — «история машины»
 export const WORKS: readonly Work[] = [
-  { id: 'frameSill', folder: 'works', image: 'pickup-frame-sill', pages: ['bodyRepair'] },
-  { id: 'frameDoors', folder: 'works', image: 'pickup-frame-doors', pages: ['bodyRepair'] },
+  {
+    id: 'kiaBumperScrapes',
+    folder: 'works',
+    image: 'kia-bumper-scrapes',
+    pages: ['bumperPaint'],
+    home: false,
+  },
+  {
+    id: 'kiaBumperPainting',
+    folder: 'works',
+    image: 'kia-bumper-painting',
+    pages: ['bumperPaint'],
+  },
+  { id: 'kiaBumperGloss', folder: 'works', image: 'kia-bumper-gloss', pages: ['bumperPaint'] },
+  {
+    id: 'kiaBumperAfter',
+    folder: 'works',
+    image: 'kia-bumper-after',
+    pages: ['bumperPaint'],
+    home: false,
+  },
+  {
+    id: 'frameSill',
+    folder: 'works',
+    image: 'pickup-frame-sill',
+    pages: ['bodyRepair'],
+    home: false,
+  },
+  {
+    id: 'frameDoors',
+    folder: 'works',
+    image: 'pickup-frame-doors',
+    pages: ['bodyRepair'],
+    home: false,
+  },
   {
     id: 'primerSill',
     folder: 'works',
@@ -90,34 +121,6 @@ export const WORKS: readonly Work[] = [
     folder: 'works',
     image: 'outlander-base-coat',
     pages: ['spotRepair'],
-    home: false,
-  },
-  {
-    id: 'kiaBumperScrapes',
-    folder: 'works',
-    image: 'kia-bumper-scrapes',
-    pages: ['bumperPaint'],
-    home: false,
-  },
-  {
-    id: 'kiaBumperPainting',
-    folder: 'works',
-    image: 'kia-bumper-painting',
-    pages: ['bumperPaint'],
-    home: false,
-  },
-  {
-    id: 'kiaBumperGloss',
-    folder: 'works',
-    image: 'kia-bumper-gloss',
-    pages: ['bumperPaint'],
-    home: false,
-  },
-  {
-    id: 'kiaBumperAfter',
-    folder: 'works',
-    image: 'kia-bumper-after',
-    pages: ['bumperPaint'],
     home: false,
   },
   { id: 'polishPad', folder: 'works', image: 'polish-pad', pages: ['polishing'] },
