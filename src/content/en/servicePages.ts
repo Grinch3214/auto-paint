@@ -182,9 +182,9 @@ export default {
       ],
     },
     bodyRepair: {
-      seoTitle: 'Body Repair and Dent Removal in Batumi, Painting Included | {BRAND}',
+      seoTitle: 'Body Shop in Batumi: Body Repair with Painting Included | {BRAND}',
       seoDescription:
-        'Body repair and dent removal in Batumi ahead of painting: we pull dents, weld, straighten frames on a jig, repair sills and bumpers, and paint right away in our own booth.',
+        'Body shop in Batumi: body repair ahead of painting — we pull dents, weld, straighten frames on a jig, repair sills and bumpers, and paint right away in our own booth.',
       h1: 'Body repair and dent removal before painting',
       photoCaption: 'new doors on the frame bench',
       lead: 'Dent and body repair: we pull, weld and fix body geometry, then paint right here in our shop. No need to drive the car between different garages.',

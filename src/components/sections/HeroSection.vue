@@ -179,7 +179,7 @@ onMounted(() => {
 
   &__title {
     margin: 0;
-    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    font-size: clamp(2.4rem, 8vw, 5.5rem);
     line-height: 0.92;
   }
 

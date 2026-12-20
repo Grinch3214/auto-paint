@@ -2,7 +2,7 @@ import type { Content } from '@/types/content'
 
 export default {
   tape: 'full-cycle car painting',
-  titleLines: ['Car', 'painting'],
+  titleLines: ['Car', 'painting', 'in Batumi'],
   lead: 'We straighten, weld, prime and paint, all in one place. No need to drive your car from shop to shop.',
   facts: [
     'Painters and body repairers with 12+ years of experience',
