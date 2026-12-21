@@ -50,6 +50,30 @@ export default {
       title: 'Parking sensors and trims',
       text: 'Before painting we remove the parking sensors, trims and mouldings. Sensors are painted in the bumper colour so they blend in, then refitted.',
     },
+    fenderFront: {
+      title: 'Front fender',
+      text: 'On most cars the front fender is bolted on. We remove it, prep and paint it separately, so the paint covers the edges too. Then we refit it and set the gaps to the hood, door and bumper.',
+    },
+    fenderRear: {
+      title: 'Rear fender',
+      text: "The rear fender is part of the body and can't be removed. We paint it on the car: mask everything around it, prep the panel and blend into the pillar and roof where the fender joins them without a seam. If the damage reaches the door, we paint the door too.",
+    },
+    fenderDents: {
+      title: 'Dents and straightening',
+      text: "We pull and straighten a dent from an impact or parking close to the factory shape, then level small irregularities with a thin coat of filler. Straightening is the first stage of painting: we fix the panel and paint it right here, so you don't have to take the car to different shops.",
+    },
+    fenderArch: {
+      title: 'Rust on the wheel arch',
+      text: 'Rear wheel arches rust the most: dirt, salt and moisture collect there. We clean the corrosion down to bare metal. If the metal has rotted through, we cut it out and weld in a repair patch. Then anti-corrosion treatment, filler, primer and paint. Rust that is simply painted over soon comes back.',
+    },
+    fenderColor: {
+      title: 'Colour and blending',
+      text: "The fender sits next to the door, hood and bumper, so any shade difference shows right away. We get the paint code from the VIN, do a test spray-out and compare it with the car in daylight. If the old paint has faded, we blend the colour or clear coat onto the edge of the neighbouring panel so the transition isn't visible.",
+    },
+    fenderNew: {
+      title: 'New or used fender',
+      text: "A new fender arrives in transport primer, a used one in someone else's colour. We sand, prime and paint it in your car's colour, including the inner side. The price is the same as painting a front fender.",
+    },
     fullWhen: {
       title: 'When a full respray makes sense',
       text: 'A full respray is better value when there is damage across the whole body: faded clear coat on the roof and hood, chips on every side, traces of poor earlier repaints. If the problem is on one or two panels, painting just those is cheaper, and we will tell you so at the inspection.',

@@ -4,6 +4,7 @@ export const SERVICES: readonly Service[] = [
   { id: 'fullPaint', page: 'fullPaint', fromPrice: 'fullExterior' },
   { id: 'panelPaint', page: 'panelPaint', fromPrice: 'upperPillar' },
   { id: 'bumperPaint', page: 'bumperPaint', fromPrice: 'bodyBumperRepair' },
+  { id: 'fenderPaint', page: 'fenderPaint', fromPrice: 'frontFender', home: false },
   { id: 'spotRepair', page: 'spotRepair', fromPrice: 'spotChip' },
   { id: 'wheelPaint', page: 'wheelPaint', fromPrice: 'wheel' },
   { id: 'bodyRepair', page: 'bodyRepair', fromPrice: 'bodyBumperRepair' },

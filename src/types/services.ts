@@ -5,6 +5,7 @@ export type ServiceId =
   | 'fullPaint'
   | 'panelPaint'
   | 'bumperPaint'
+  | 'fenderPaint'
   | 'spotRepair'
   | 'wheelPaint'
   | 'bodyRepair'
@@ -15,6 +16,6 @@ export type ServiceId =
 export interface Service {
   id: ServiceId
   page?: PageId
-  /** самая низкая цена услуги из таблицы — для разметки schema.org «от …» */
+  home?: false
   fromPrice?: PriceItemId
 }

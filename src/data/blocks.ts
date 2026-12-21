@@ -18,6 +18,13 @@ export const SERVICE_BLOCKS: readonly ServiceBlock[] = [
   { id: 'bumperNew' },
   { id: 'bumperSensors', prices: ['parkingSensors', 'moldings'] },
 
+  { id: 'fenderFront', prices: ['frontFender'] },
+  { id: 'fenderRear', prices: ['rearFender'] },
+  { id: 'fenderDents', prices: ['bodyDentFender'] },
+  { id: 'fenderArch', prices: ['bodyArchRepair', 'bodyRustPatch'] },
+  { id: 'fenderColor' },
+  { id: 'fenderNew' },
+
   { id: 'fullWhen' },
   { id: 'fullOpenings' },
   { id: 'fullColorChange' },

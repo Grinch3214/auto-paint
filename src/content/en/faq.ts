@@ -190,5 +190,25 @@ export default {
       answer:
         'Because of the preparation. A bumper flexes, and regular primer does not hold well on plastic: if the part is not degreased, sanded and primed with plastic primer, the paint cracks and lifts over time. That is why we prepare every bumper the way plastic needs, not like a metal panel.',
     },
+    fenderPrice: {
+      question: 'How much does fender painting cost in Batumi?',
+      answer:
+        "A front fender starts at {frontFender} GEL, a rear one at {rearFender}: it can't be removed, so we paint it on the car and blend into the neighbouring panels. Dent repair on a fender from {bodyDentFender}, wheel arch repair from {bodyArchRepair}. The total depends on the damage and the colour. We give the exact price from photos and agree it before work starts.",
+    },
+    fenderRepairOrReplace: {
+      question: 'My fender is dented: repair or replace?',
+      answer:
+        "Dents, creases and scratches are usually straightened and painted, and the part stays factory original. A front fender is worth replacing if it's badly crushed or torn: it bolts on, and for many cars it's inexpensive. The rear fender is part of the body, so it's repaired in place: pulled, patched by welding where needed, and painted. We'll tell you which makes more sense from photos.",
+    },
+    fenderBlend: {
+      question: 'Will the fender look different from the door?',
+      answer:
+        "We match the colour so there's no difference: we get the code from the VIN and check it against your car with a test spray-out. If the paint on neighbouring panels has faded, we blend onto the edge of the door or bumper so the border isn't visible even in bright sun.",
+    },
+    fenderArchRust: {
+      question: 'There is rust on the wheel arch: can you just paint over it?',
+      answer:
+        'No: under the paint the rust keeps spreading and eventually bubbles the finish again. We clean the arch down to bare metal, cut out rotten metal and weld in a patch, apply anti-corrosion treatment and only then paint. Wheel arch repair starts at {bodyArchRepair} GEL.',
+    },
   },
 } satisfies Content['faq']

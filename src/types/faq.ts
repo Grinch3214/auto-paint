@@ -36,6 +36,10 @@ export type FaqId =
   | 'bumperPrice'
   | 'bumperLocal'
   | 'bumperPeel'
+  | 'fenderPrice'
+  | 'fenderRepairOrReplace'
+  | 'fenderBlend'
+  | 'fenderArchRust'
 
 export interface FaqEntry {
   question: string

@@ -15,6 +15,13 @@ export type BlockId =
   | 'bumperLocal'
   | 'bumperNew'
   | 'bumperSensors'
+  // крыло
+  | 'fenderFront'
+  | 'fenderRear'
+  | 'fenderDents'
+  | 'fenderArch'
+  | 'fenderColor'
+  | 'fenderNew'
   // полная покраска
   | 'fullWhen'
   | 'fullOpenings'

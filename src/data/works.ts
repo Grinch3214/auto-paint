@@ -48,7 +48,7 @@ export const WORKS: readonly Work[] = [
     folder: 'works',
     image: 'pickup-primer-fender',
     portrait: true,
-    pages: ['bodyRepair'],
+    pages: ['bodyRepair', 'fenderPaint'],
     home: false,
   },
   {
@@ -66,7 +66,7 @@ export const WORKS: readonly Work[] = [
     id: 'chevySideAfter',
     folder: 'works',
     image: 'chevy-side-after',
-    pages: ['bodyRepair', 'panelPaint'],
+    pages: ['bodyRepair', 'panelPaint', 'fenderPaint'],
   },
   {
     id: 'chevyFuelDoor',

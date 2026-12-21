@@ -9,7 +9,10 @@ const { locale } = useI18n()
 const content = useContent()
 
 const services = computed(() =>
-  SERVICES.map((s) => ({ ...s, ...content.value.services.items[s.id] })),
+  SERVICES.filter((s) => s.home !== false).map((s) => ({
+    ...s,
+    ...content.value.services.items[s.id],
+  })),
 )
 </script>
 

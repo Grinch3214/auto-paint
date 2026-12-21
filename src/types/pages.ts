@@ -5,6 +5,7 @@ export type ServicePageId =
   | 'fullPaint'
   | 'panelPaint'
   | 'bumperPaint'
+  | 'fenderPaint'
   | 'spotRepair'
   | 'wheelPaint'
   | 'bodyRepair'

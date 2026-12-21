@@ -126,6 +126,35 @@ export default {
         'the bumper is a different shade from the body',
       ],
     },
+    fenderPaint: {
+      seoTitle: 'Fender painting in Batumi: front and rear, dent repair — {BRAND}',
+      seoDescription:
+        'Front and rear fender painting in Batumi: dent repair before painting, rusty wheel arch repair, colour matching by VIN and blending into neighbouring panels. Prices "from" on the website, estimate from photos.',
+      h1: 'Fender painting',
+      lead: 'We paint front and rear fenders after accidents, parking scrapes or rust at the wheel arch. First we straighten dents and remove corrosion, then paint in the booth and match the colour so the fender looks the same as the door and bumper.',
+      photoCaption: 'rear fender: arch repair, primer',
+      blocks: {
+        tape: 'by type of work',
+        title: 'What we do with fenders',
+        lead: 'Prices "from" are per fender. The total depends on the damage and the colour: we give the exact price from photos or after an inspection.',
+      },
+      includes: [
+        'inspection and quote before work starts',
+        'removing the front fender, liner and trim',
+        'dent and arch repair to prepare for paint',
+        'rust removal down to bare metal, anti-corrosion treatment',
+        'filler, primer and sanding',
+        'colour matching by VIN and a test spray-out',
+        'base coat and clear coat in the booth, blending, polishing',
+      ],
+      cases: [
+        'a dent or scratch from parking',
+        'fender damaged in an accident',
+        'rust and bubbling at the wheel arch',
+        'a new or used fender after replacement',
+        "the fender doesn't match the door",
+      ],
+    },
     spotRepair: {
       seoTitle: 'Car Spot Repair in Batumi: Chips and Scratches — {BRAND}',
       seoDescription:

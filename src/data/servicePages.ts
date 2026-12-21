@@ -25,7 +25,7 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
     prices: ['bumper', 'hood', 'frontFender', 'door', 'roof'],
     blocks: ['bumper', 'hood', 'fender', 'door', 'roof', 'sill', 'small'],
     stages: ['inspection', 'repair', 'filler', 'primer', 'colorMatch', 'paintBooth'],
-    related: ['bumperPaint', 'spotRepair', 'colorMatch'],
+    related: ['bumperPaint', 'fenderPaint', 'spotRepair', 'colorMatch'],
     faq: ['price', 'singlePart', 'colorMatch', 'bodyRepair', 'insurance'],
   },
   bumperPaint: {
@@ -39,6 +39,20 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
       'bumperPrice',
       'bumperLocal',
       'bumperPeel',
+      'colorMatch',
+      'photoEstimate',
+    ],
+  },
+  fenderPaint: {
+    heroWork: 'primerFender',
+    blocks: ['fenderFront', 'fenderRear', 'fenderDents', 'fenderArch', 'fenderColor', 'fenderNew'],
+    stages: ['inspection', 'disassembly', 'repair', 'filler', 'primer', 'colorMatch', 'paintBooth'],
+    related: ['panelPaint', 'bodyRepair', 'bumperPaint'],
+    faq: [
+      'fenderPrice',
+      'fenderRepairOrReplace',
+      'fenderBlend',
+      'fenderArchRust',
       'colorMatch',
       'photoEstimate',
     ],
@@ -64,7 +78,7 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageData> = {
     heroWork: 'frameDoors',
     blocks: ['dents', 'frame', 'welding', 'sills', 'plastic', 'rustproofing'],
     stages: STAGES,
-    related: ['panelPaint', 'bumperPaint', 'fullPaint'],
+    related: ['panelPaint', 'bumperPaint', 'fenderPaint'],
     faq: ['bodyRepairOnly', 'bodyFrameWhen', 'bodySillsRust', 'bodyRepair', 'insurance'],
   },
   polishing: {
