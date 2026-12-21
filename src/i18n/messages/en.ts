@@ -46,6 +46,7 @@ const en: Messages = {
     hoursOff: 'Sun — closed',
     whatsapp: 'Message on WhatsApp',
     maps: 'Open in Google Maps',
+    yandexMaps: 'Open in Yandex Maps',
     waze: 'Open in Waze',
     wazeRoute: 'Directions in Waze',
     call: 'Call',

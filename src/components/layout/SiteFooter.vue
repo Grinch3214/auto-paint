@@ -35,6 +35,15 @@ const { pageLinks } = useNavLinks()
           <BaseIcon name="pin" />
           {{ t((m) => m.contactInfo.maps) }}
         </a>
+        <a
+          class="footer__line footer__link"
+          :href="SITE.yandexMapsUrl"
+          target="_blank"
+          rel="noopener"
+        >
+          <BaseIcon name="map" />
+          {{ t((m) => m.contactInfo.yandexMaps) }}
+        </a>
         <a class="footer__line footer__link" :href="SITE.wazeUrl" target="_blank" rel="noopener">
           <BaseIcon name="navigation" />
           {{ t((m) => m.contactInfo.waze) }}

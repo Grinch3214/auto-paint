@@ -8,6 +8,8 @@ const GOOGLE_PLACE = {
   placeId: 'ChIJke80ECGPZ0ARRIWiXiLno5Y',
 } as const
 
+const YANDEX_MAPS_URL = 'https://yandex.com.ge/maps/org/136104120873/'
+
 export const SEASON = {
   newYearHat: true,
 } as const
@@ -38,6 +40,7 @@ export const SITE = {
   ogImage: '/og-image.png',
   mapsUrl: `https://maps.google.com/?cid=${GOOGLE_PLACE.cid}`,
   mapsRouteUrl: `https://www.google.com/maps/dir/?api=1&destination=AutoAtelier&destination_place_id=${GOOGLE_PLACE.placeId}`,
+  yandexMapsUrl: YANDEX_MAPS_URL,
   wazeUrl: `https://waze.com/ul?ll=${GEO.latitude},${GEO.longitude}&navigate=yes`,
   mapsEmbedUrl: `https://maps.google.com/maps?cid=${GOOGLE_PLACE.cid}&output=embed`,
   instagram: {
@@ -52,6 +55,11 @@ export const SITE = {
     `https://maps.google.com/?cid=${GOOGLE_PLACE.cid}`,
     'https://www.instagram.com/autoatelier.ge/',
     'https://t.me/autoatelier_ge',
+    'https://www.tiktok.com/@autoatelier.ge',
+    'https://www.threads.com/@autoatelier.ge',
+    YANDEX_MAPS_URL,
+    'https://2gis.ge/batumi/firm/70000001098243594',
+    'https://www.facebook.com/profile.php?id=61597736754182',
   ],
   copyrightYear: 2026,
 } as const

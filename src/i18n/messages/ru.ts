@@ -45,6 +45,7 @@ const ru = {
     hoursOff: 'Вс — выходной',
     whatsapp: 'Написать в WhatsApp',
     maps: 'Открыть в Google Maps',
+    yandexMaps: 'Открыть в Яндекс Картах',
     waze: 'Открыть в Waze',
     wazeRoute: 'Маршрут в Waze',
     call: 'Позвонить',
