@@ -42,6 +42,8 @@ export const SITE = {
   mapsRouteUrl: `https://www.google.com/maps/dir/?api=1&destination=AutoAtelier&destination_place_id=${GOOGLE_PLACE.placeId}`,
   yandexMapsUrl: YANDEX_MAPS_URL,
   wazeUrl: `https://waze.com/ul?ll=${GEO.latitude},${GEO.longitude}&navigate=yes`,
+  googleReviewsUrl: `https://search.google.com/local/reviews?placeid=${GOOGLE_PLACE.placeId}`,
+  googleWriteReviewUrl: `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE.placeId}`,
   mapsEmbedUrl: `https://maps.google.com/maps?cid=${GOOGLE_PLACE.cid}&output=embed`,
   instagram: {
     url: 'https://www.instagram.com/autoatelier.ge/',

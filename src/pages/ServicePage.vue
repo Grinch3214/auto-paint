@@ -5,6 +5,7 @@ import EstimateSection from '@/components/sections/EstimateSection.vue'
 import FaqSection from '@/components/sections/FaqSection.vue'
 import PageHeroSection from '@/components/sections/PageHeroSection.vue'
 import RelatedServicesSection from '@/components/sections/RelatedServicesSection.vue'
+import ReviewsSection from '@/components/sections/ReviewsSection.vue'
 import ServiceBlocksSection from '@/components/sections/ServiceBlocksSection.vue'
 import ServiceOverviewSection from '@/components/sections/ServiceOverviewSection.vue'
 import StagesSection from '@/components/sections/StagesSection.vue'
@@ -57,6 +58,7 @@ useSeo({
   <StagesSection v-if="page.stages" :ids="page.stages" />
   <CaseStudySection v-if="page.case" :id="page.case" />
   <WorksSection :page="id" />
+  <ReviewsSection :page="id" />
   <EstimateSection />
   <RelatedServicesSection v-if="page.related" :ids="page.related" />
   <FaqSection :ids="page.faq" />

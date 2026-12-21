@@ -16,6 +16,7 @@ import servicePages from './servicePages'
 import services from './services'
 import stages from './stages'
 import visit from './visit'
+import reviews from './reviews'
 import works from './works'
 
 export default {
@@ -26,6 +27,7 @@ export default {
   insurance,
   stages,
   works,
+  reviews,
   cases,
   beforeAfter,
   estimate,

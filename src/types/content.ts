@@ -5,6 +5,7 @@ import type { BlockId } from './blocks'
 import type { CaseId, CaseStepId } from './cases'
 import type { PairId, PairText } from './beforeAfter'
 import type { PriceGroupId, PriceItemId } from './prices'
+import type { ReviewId } from './reviews'
 import type { ServiceId } from './services'
 import type { StageId } from './stages'
 import type { WorkId } from './works'
@@ -92,6 +93,16 @@ export interface StagesContent extends SectionHeading {
 export interface WorksContent extends SectionHeading {
   openPhoto: string
   items: Record<WorkId, WorkText>
+}
+
+export interface ReviewsContent extends SectionHeading {
+  /** подпись звёзд для экранного диктора: 'Оценка: {value} из 5' */
+  stars: string
+  /** пометка у переведённого отзыва; пусто — язык оригинала */
+  translated: string
+  allReviews: string
+  writeReview: string
+  items: Record<ReviewId, string>
 }
 
 export interface InsuranceContent {
@@ -271,6 +282,7 @@ export interface Content {
   insurance: InsuranceContent
   stages: StagesContent
   works: WorksContent
+  reviews: ReviewsContent
   cases: CasesContent
   beforeAfter: BeforeAfterContent
   estimate: EstimateContent
