@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import BaseIcon from '@/components/BaseIcon.vue'
 import { pagePath } from '@/config/pages'
 import { SITE } from '@/config/site'
-import { REVIEWS, SERVICE_PAGE_REVIEWS_LIMIT } from '@/data/reviews'
+import { HOME_REVIEWS_LIMIT, REVIEWS, SERVICE_PAGE_REVIEWS_LIMIT } from '@/data/reviews'
 import { SERVICES } from '@/data/services'
 import { useContent, useI18n } from '@/i18n'
 import { fillVars } from '@/utils/format'
@@ -20,7 +20,7 @@ const reviews = computed(() => {
         ...REVIEWS.filter((r) => r.service === props.page),
         ...REVIEWS.filter((r) => r.service !== props.page),
       ].slice(0, SERVICE_PAGE_REVIEWS_LIMIT)
-    : REVIEWS
+    : REVIEWS.slice(0, HOME_REVIEWS_LIMIT)
   return list.map((r) => {
     const service = SERVICES.find((s) => s.id === r.service)
     return {
@@ -87,9 +87,9 @@ const reviews = computed(() => {
   margin: var(--space-6) 0 0;
   padding: 0;
   list-style: none;
-  column-gap: var(--space-4);
 
-  @include below(md) {
+  // телефон и планшет: лента со свайпом, край следующего отзыва виден справа
+  @include below(lg) {
     display: flex;
     gap: var(--space-3);
     margin-inline: calc(-1 * var(--gutter));
@@ -105,12 +105,10 @@ const reviews = computed(() => {
     }
   }
 
-  @include above(md) {
-    columns: 2;
-  }
-
   @include above(lg) {
-    columns: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 }
 
@@ -118,18 +116,19 @@ const reviews = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
   padding: var(--space-6);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-top: 4px solid var(--color-accent);
   border-radius: var(--radius);
-  break-inside: avoid;
+
+  @include below(lg) {
+    flex: 0 0 45%;
+    scroll-snap-align: start;
+  }
 
   @include below(md) {
-    flex: 0 0 85%;
-    margin-bottom: 0;
-    scroll-snap-align: start;
+    flex-basis: 85%;
   }
 
   &__text {
@@ -140,6 +139,7 @@ const reviews = computed(() => {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-3);
+    // карточки в ряду одной высоты — подпись прижата к низу
     margin: auto 0 0;
     font-size: 0.9rem;
   }

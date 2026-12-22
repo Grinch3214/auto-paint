@@ -4,6 +4,7 @@ import type { Review } from '@/types/reviews'
 // Новые отзывы добавлять раз в месяц
 export const REVIEWS: readonly Review[] = [
   { id: 'igorFender', author: 'Игорь О.', rating: 5, service: 'fenderPaint' },
+  { id: 'vetalFullPaint', author: 'Vetal S.', rating: 5, service: 'fullPaint' },
   { id: 'kvPolish', author: 'K V', rating: 5, service: 'polishing' },
   { id: 'aliaksandrDoor', author: 'Aliaksandr L.', rating: 5, service: 'panelPaint' },
   { id: 'smotrilvanaBumper', author: 'Smotrilvana', rating: 5, service: 'bumperPaint' },
@@ -12,5 +13,5 @@ export const REVIEWS: readonly Review[] = [
   { id: 'viktoriaFender', author: 'Виктория П.', rating: 5, service: 'fenderPaint' },
 ]
 
-/** На странице услуги: сначала отзывы о ней, всего не больше */
 export const SERVICE_PAGE_REVIEWS_LIMIT = 3
+export const HOME_REVIEWS_LIMIT = 6

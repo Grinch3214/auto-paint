@@ -11,6 +11,7 @@ export default {
   items: {
     igorFender:
       'I liked the attitude towards the customer, the timing and the price/quality of the paint job. I had a fender straightened and painted on my car. The guys did a great job, the repair is high quality and the colour matches. I recommend this shop!',
+    vetalFullPaint: 'I had a full respray. Great car service in Batumi.',
     kvPolish:
       'We had the body polished and a spot repair done. Everything turned out great, the car looks much better! Quality work, no delays, just as agreed. Thanks to the guys, a pleasure to deal with)',
     aliaksandrDoor:
