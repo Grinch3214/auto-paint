@@ -66,8 +66,7 @@ export default {
     brands: {
       toyota: {
         name: 'Toyota / Lexus',
-        where:
-          'Sticker on the B-pillar in the driver’s door opening. On some Hyundai models, a plate under the hood.',
+        where: 'Sticker on the B-pillar in the driver’s door opening.',
         label: 'C/TR: the characters before the slash',
         example: '040, 1F7, 218',
       },
