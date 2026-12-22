@@ -4,7 +4,7 @@ export default {
   items: {
     bumper: {
       title: 'Bumper',
-      text: 'Our most common job: parking scratches, scuffed corners, cracks from minor accidents. We weld and level the plastic, apply a dedicated plastic primer and only then paint. Parking sensors are removed and painted to match.',
+      text: 'Our most common job: parking scratches, scuffed corners, cracks from minor accidents. We [repair the bumper](bumperPaint#bumperPlastic) ourselves: weld and level the plastic, apply a dedicated plastic primer and only then paint. Parking sensors are removed and painted to match.',
     },
     hood: {
       title: 'Hood',
@@ -12,7 +12,7 @@ export default {
     },
     fender: {
       title: 'Fender',
-      text: 'The front fender is usually bolted on, so we remove it and paint it separately. The rear quarter panel is part of the body: we work out dents, remove rust near the arch and paint it on the car, blending into the neighboring panels.',
+      text: 'The front fender is usually bolted on, so we remove it and paint it separately. The rear quarter panel is part of the body: we work out dents, [remove rust near the arch](fenderPaint#fenderArch) and paint it on the car, blending into the neighboring panels.',
     },
     door: {
       title: 'Door and door opening',
@@ -40,11 +40,11 @@ export default {
     },
     bumperLocal: {
       title: 'Spot repair on a bumper',
-      text: 'If only a corner is scuffed or there is a parking scratch, the whole bumper does not need painting. We restore the finish on the damaged area and blend it in so the edge of the repair does not stand out. This works when the plastic is intact and the damage is small.',
+      text: 'If only a corner is scuffed or there is a parking scratch, the whole bumper does not need painting. We do a [spot repair](spotRepair): restore the finish on the damaged area and blend it in so the edge of the repair does not stand out. This works when the plastic is intact and the damage is small.',
     },
     bumperNew: {
       title: 'Painting a new bumper',
-      text: 'A new bumper arrives in transport primer, a used one in someone else\'s colour. We prepare it the way plastic needs: wash, degrease, sand and prime, then match the colour by VIN and against your car so it does not differ from the fenders and the hood. The price is the bumper painting price, "New" column.',
+      text: 'A new bumper arrives in transport primer, a used one in someone else\'s colour. We prepare it the way plastic needs: wash, degrease, sand and prime, then [match the colour by VIN](colorMatch) and against your car so it does not differ from the fenders and the hood. The price is the bumper painting price, "New" column.',
     },
     bumperSensors: {
       title: 'Parking sensors and trims',
@@ -60,7 +60,7 @@ export default {
     },
     fenderDents: {
       title: 'Dents and straightening',
-      text: "We pull and straighten a dent from an impact or parking close to the factory shape, then level small irregularities with a thin coat of filler. Straightening is the first stage of painting: we fix the panel and paint it right here, so you don't have to take the car to different shops.",
+      text: "We pull and straighten a dent from an impact or parking close to the factory shape, then level small irregularities with a thin coat of filler. [Straightening](bodyRepair) is the first stage of painting: we fix the panel and paint it right here, so you don't have to take the car to different shops.",
     },
     fenderArch: {
       title: 'Rust on the wheel arch',
@@ -68,7 +68,7 @@ export default {
     },
     fenderColor: {
       title: 'Colour and blending',
-      text: "The fender sits next to the door, hood and bumper, so any shade difference shows right away. We get the paint code from the VIN, do a test spray-out and compare it with the car in daylight. If the old paint has faded, we blend the colour or clear coat onto the edge of the neighbouring panel so the transition isn't visible.",
+      text: "The fender sits next to the door, hood and bumper, so any shade difference shows right away. We [get the paint code from the VIN](colorMatch), do a test spray-out and compare it with the car in daylight. If the old paint has faded, we blend the colour or clear coat onto the edge of the neighbouring panel so the transition isn't visible.",
     },
     fenderNew: {
       title: 'New or used fender',
@@ -76,7 +76,7 @@ export default {
     },
     fullWhen: {
       title: 'When a full respray makes sense',
-      text: 'A full respray is better value when there is damage across the whole body: faded clear coat on the roof and hood, chips on every side, traces of poor earlier repaints. If the problem is on one or two panels, painting just those is cheaper, and we will tell you so at the inspection.',
+      text: 'A full respray is better value when there is damage across the whole body: faded clear coat on the roof and hood, chips on every side, traces of poor earlier repaints. If the problem is on one or two panels, [painting just those](panelPaint) is cheaper, and we will tell you so at the inspection.',
     },
     fullOpenings: {
       title: 'Exterior only or with door jambs',
@@ -84,7 +84,7 @@ export default {
     },
     fullColorChange: {
       title: 'Color change',
-      text: 'We can repaint in any color: a factory color from another model or your own. We match the shade and do a test spray-out so you can see the color in real life. A color change includes the door jambs. Check in advance whether the new color needs to be registered in the car’s documents.',
+      text: 'We can repaint in any color: a factory color from another model or your own. We [match the shade](colorMatch) and do a test spray-out so you can see the color in real life. A color change includes the door jambs. Check in advance whether the new color needs to be registered in the car’s documents.',
     },
     fullPrep: {
       title: 'Disassembly and prep',
@@ -92,7 +92,7 @@ export default {
     },
     spotPolishOrPaint: {
       title: 'Polish or paint: how to tell',
-      text: 'Run a fingernail across the scratch. If it does not catch, the scratch is in the top layer of clear coat and polishing usually removes it. If it catches, or you can see primer or metal, polishing will not do: it needs spot repair. We can tell for sure from a photo.',
+      text: 'Run a fingernail across the scratch. If it does not catch, the scratch is in the top layer of clear coat and [polishing](polishing) usually removes it. If it catches, or you can see primer or metal, polishing will not do: it needs spot repair. We can tell for sure from a photo.',
     },
     spotChips: {
       title: 'Stone chips',
@@ -104,7 +104,7 @@ export default {
     },
     spotLimits: {
       title: 'When spot repair is not enough',
-      text: 'If the damage covers most of the panel, or there is a dent or rust under the paint, it is more reliable to paint the whole panel. The price difference is small and the result is better. Send us a photo and we will tell you which option is better value.',
+      text: 'If the damage covers most of the panel, or there is a dent or rust under the paint, it is more reliable to [paint the whole panel](panelPaint). The price difference is small and the result is better. Send us a photo and we will tell you which option is better value.',
     },
     polishBody: {
       title: 'Body polishing',
@@ -128,11 +128,11 @@ export default {
     },
     sills: {
       title: 'Sills and wheel arches',
-      text: 'Sills and arches are the first to rust. We strip them to bare metal, weld in patches or replace the sill if needed, treat against corrosion and paint in the body color.',
+      text: 'Sills and [wheel arches](fenderPaint#fenderArch) are the first to rust. We strip them to bare metal, weld in patches or replace the sill if needed, treat against corrosion and paint in the body color.',
     },
     plastic: {
       title: 'Plastic bumpers',
-      text: 'We weld cracks, restore broken mounts and straighten deformed plastic. Then a dedicated plastic primer and color-matched paint: the bumper looks like new.',
+      text: 'We [weld cracks](bumperPaint#bumperPlastic), restore broken mounts and straighten deformed plastic. Then a dedicated plastic primer and color-matched paint: the bumper looks like new.',
     },
     rustproofing: {
       title: 'Rustproofing',
@@ -172,7 +172,7 @@ export default {
     },
     ppfAfterPaint: {
       title: 'Film after our paint job',
-      text: 'We apply film to fresh paint no sooner than 20 days later. The clear coat dries on the surface quickly, but underneath it keeps curing for several weeks and releasing solvents. Wrap it too early and the solvents are trapped: bubbles form under the film, the adhesive weakens and marks are left on the clear coat. So we paint, hand the car back and wrap it here 20 days later, with no trip to another shop. If the panel was painted long ago or elsewhere, we check it with a paint thickness gauge first: on a weak layer, the film can pull paint off when it is removed.',
+      text: 'We apply film to fresh paint no sooner than 20 days later. The clear coat dries on the surface quickly, but underneath it keeps curing for several weeks and releasing solvents. Wrap it too early and the solvents are trapped: bubbles form under the film, the adhesive weakens and marks are left on the clear coat. So we [paint](panelPaint), hand the car back and wrap it here 20 days later, with no trip to another shop. If the panel was painted long ago or elsewhere, we check it with a paint thickness gauge first: on a weak layer, the film can pull paint off when it is removed.',
     },
     wrap: {
       title: 'Color change with film',
@@ -180,7 +180,7 @@ export default {
     },
     lightsFilm: {
       title: 'Headlight tint and protection',
-      text: 'Tint film makes headlights and taillights darker and changes the look of the car. Clear film protects headlight plastic from chips and hazing. If the headlights are already cloudy, we polish them first and then apply the film.',
+      text: 'Tint film makes headlights and taillights darker and changes the look of the car. Clear film protects headlight plastic from chips and hazing. If the headlights are already cloudy, we [polish them](polishing#headlights) first and then apply the film.',
     },
     ppfCare: {
       title: 'After the wrap',

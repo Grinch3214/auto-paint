@@ -10,12 +10,18 @@ const props = defineProps<{ photos: readonly LightboxPhoto[] }>()
 const { t } = useI18n()
 
 const dialog = ref<HTMLDialogElement | null>(null)
+const opened = ref(false)
 
 const { current, open, close, step } = useLightbox(dialog, () => props.photos.length)
 
 const photo = computed(() => props.photos[current.value] ?? props.photos[0])
 
-defineExpose({ open })
+function show(i: number) {
+  opened.value = true
+  open(i)
+}
+
+defineExpose({ open: show })
 </script>
 
 <template>
@@ -27,8 +33,9 @@ defineExpose({ open })
     @keydown.right="step(1)"
     @click.self="close"
   >
-    <template v-if="photo">
+    <template v-if="photo && opened">
       <img :src="photo.src" :alt="photo.alt" class="lb__img" />
+
       <p class="lb__caption">
         <span>{{ photo.alt }}</span>
         <span class="mono">{{ current + 1 }} / {{ photos.length }}</span>

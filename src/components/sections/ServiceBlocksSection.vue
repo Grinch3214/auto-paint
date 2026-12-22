@@ -1,20 +1,27 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import PriceRows from '@/components/blocks/PriceRows.vue'
+import { PAGES, pagePath } from '@/config/pages'
 import { SERVICE_BLOCKS } from '@/data/blocks'
-import { useContent } from '@/i18n'
+import { useContent, useI18n } from '@/i18n'
+import { parseTextLinks } from '@/utils/textLinks'
 import type { BlockId } from '@/types/blocks'
 import type { SectionHeading } from '@/types/content'
 
 // Разделы страницы услуги: «заголовок + текст + цены» (детали, виды полировки, кузовные работы…)
 const props = defineProps<{ ids: readonly BlockId[]; heading: SectionHeading }>()
 
+const { locale } = useI18n()
 const content = useContent()
+
+const pageIds = PAGES.map((p) => p.id)
 
 const blocks = computed(() =>
   props.ids.flatMap((id) => {
     const block = SERVICE_BLOCKS.find((b) => b.id === id)
-    return block ? [{ ...block, ...content.value.blocks.items[id] }] : []
+    if (!block) return []
+    const text = content.value.blocks.items[id]
+    return [{ ...block, title: text.title, parts: parseTextLinks(text.text, pageIds) }]
   }),
 )
 </script>
@@ -35,7 +42,16 @@ const blocks = computed(() =>
       >
         <div class="block__body">
           <h3 class="block__title">{{ b.title }}</h3>
-          <p class="block__text">{{ b.text }}</p>
+          <p class="block__text">
+            <template v-for="(part, i) in b.parts" :key="i">
+              <RouterLink
+                v-if="part.page"
+                class="block__link"
+                :to="{ path: pagePath(part.page, locale), hash: part.hash ? `#${part.hash}` : '' }"
+                >{{ part.text }}</RouterLink
+              ><template v-else>{{ part.text }}</template>
+            </template>
+          </p>
         </div>
         <PriceRows v-if="b.prices?.length" class="block__prices" :items="b.prices" />
       </article>
@@ -82,7 +98,11 @@ const blocks = computed(() =>
     color: var(--color-text-muted);
   }
 
-  // раздел без цен — текст на всю ширину
+  &__link {
+    color: var(--accent-ink);
+    text-underline-offset: 2px;
+  }
+
   &--text {
     @include above(lg) {
       grid-template-columns: minmax(0, 1fr);

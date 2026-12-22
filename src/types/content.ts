@@ -192,6 +192,12 @@ export interface PageIntro {
   lead: string
 }
 
+export interface TextPart<T extends string = string> {
+  text: string
+  page?: T
+  hash?: string
+}
+
 export interface TitledText {
   title: string
   text: string
