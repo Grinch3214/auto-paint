@@ -19,7 +19,10 @@ const rows = usePriceRows(() => props.items)
       <li v-for="r in rows" :key="r.id" class="price-list__row">
         <span class="price-list__name">{{ r.name }}</span>
         <span class="price-list__dots" aria-hidden="true" />
-        <span class="price-list__value" :class="{ 'is-ask': r.ask }">{{ r.price }}</span>
+        <span class="price-list__value" :class="{ 'is-ask': r.ask }">
+          <s v-if="r.oldPrice" class="price-list__old">{{ r.oldPrice }}</s>
+          {{ r.price }}
+        </span>
       </li>
     </ul>
   </div>
@@ -95,6 +98,15 @@ const rows = usePriceRows(() => props.items)
       font-family: var(--font-text);
       color: var(--color-text-muted);
     }
+  }
+
+  &__old {
+    margin-right: var(--space-1);
+    font-family: var(--font-text);
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration-color: var(--hat-red);
   }
 }
 </style>

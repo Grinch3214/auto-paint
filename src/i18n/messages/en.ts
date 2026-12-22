@@ -69,6 +69,11 @@ const en: Messages = {
     rights: 'All rights reserved.',
     privacy: 'Privacy policy',
   },
+  promo: {
+    text: 'New Year offer on all services — until 15 January',
+    cta: 'Prices',
+    label: 'New Year offer: {percent}% off all services until 15 January. See prices',
+  },
   menu: {
     open: 'Open menu',
     close: 'Close menu',

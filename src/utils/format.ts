@@ -22,11 +22,15 @@ export function minPrice(item: PriceItem): number | undefined {
 }
 
 /** Подставляет в текст цены из таблицы: '{hood}' → '490' */
-export function fillPrices(text: string, groups: readonly PriceGroup[]): string {
+export function fillPrices(
+  text: string,
+  groups: readonly PriceGroup[],
+  map: (value: number) => number = (value) => value,
+): string {
   return text.replace(/\{(\w+)\}/g, (match, id: string) => {
     const item = groups.flatMap((g) => g.items).find((i) => i.id === id)
     const price = item && minPrice(item)
-    return price === undefined ? match : formatNumber(price)
+    return price === undefined ? match : formatNumber(map(price))
   })
 }
 export function fillVars(text: string, vars: Record<string, string>): string {

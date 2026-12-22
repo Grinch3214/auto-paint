@@ -124,5 +124,14 @@ export interface PriceRow {
   id: PriceItemId
   name: string
   price: string
+  /** цена без скидки — показывается перечёркнутой, пока идёт акция */
+  oldPrice?: string
   ask: boolean
+}
+
+/** Акция: скидка на все цены сайта до даты включительно (время Батуми) */
+export interface Promo {
+  percent: number
+  /** последний день акции, YYYY-MM-DD */
+  until: string
 }

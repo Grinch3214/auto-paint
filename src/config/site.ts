@@ -10,6 +10,11 @@ const GOOGLE_PLACE = {
 
 const YANDEX_MAPS_URL = 'https://yandex.com.ge/maps/org/136104120873/'
 
+import type { Promo } from '@/types/prices'
+
+/** Акция на сайте: null — акции нет. Цены считаются от data/prices.ts, после `until` скидка выключается сама */
+export const PROMO: Promo | null = { percent: 10, until: '2027-01-15' }
+
 export const SEASON = {
   newYearHat: true,
 } as const

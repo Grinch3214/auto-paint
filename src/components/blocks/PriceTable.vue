@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { usePromo } from '@/composables/usePromo'
 import { PRICE_GROUPS } from '@/data/prices'
 import { useContent, useI18n } from '@/i18n'
 import { formatPrice } from '@/utils/format'
@@ -9,6 +10,7 @@ const props = defineProps<{ groups?: readonly PriceGroupId[]; items?: readonly P
 
 const { t } = useI18n()
 const content = useContent()
+const { active, apply } = usePromo()
 
 const priceGroups = computed(() =>
   PRICE_GROUPS.filter((g) => !props.groups || props.groups.includes(g.id))
@@ -29,8 +31,15 @@ const priceGroups = computed(() =>
 
 const price = (value?: number) =>
   formatPrice(
+    value === undefined ? undefined : apply(value),
+    t((m) => m.common.priceFromGel),
+  )
+
+// старая цена — в том же формате «от … ₾», что и в списке цен на главной
+const oldPrice = (value: number) =>
+  formatPrice(
     value,
-    t((m) => m.common.priceFrom),
+    t((m) => m.common.priceFromGel),
   )
 </script>
 
@@ -66,10 +75,21 @@ const price = (value?: number) =>
             <tr v-for="r in g.items" :key="r.id">
               <th scope="row">{{ r.name }}</th>
               <td v-if="r.ask" colspan="2" class="is-ask">{{ content.prices.ask }}</td>
-              <td v-else-if="r.single !== undefined" colspan="2">{{ price(r.single) }}</td>
+              <td v-else-if="r.single !== undefined" colspan="2">
+                <s v-if="active" class="old">{{ oldPrice(r.single) }}</s>
+                <span class="now">{{ price(r.single) }}</span>
+              </td>
               <template v-else>
-                <td :class="{ 'is-empty': r.fresh === undefined }">{{ price(r.fresh) }}</td>
-                <td :class="{ 'is-empty': r.used === undefined }">{{ price(r.used) }}</td>
+                <td :class="{ 'is-empty': r.fresh === undefined }">
+                  <s v-if="active && r.fresh !== undefined" class="old">
+                    {{ oldPrice(r.fresh) }}
+                  </s>
+                  <span :class="{ now: r.fresh !== undefined }">{{ price(r.fresh) }}</span>
+                </td>
+                <td :class="{ 'is-empty': r.used === undefined }">
+                  <s v-if="active && r.used !== undefined" class="old">{{ oldPrice(r.used) }}</s>
+                  <span :class="{ now: r.used !== undefined }">{{ price(r.used) }}</span>
+                </td>
               </template>
             </tr>
           </tbody>
@@ -84,6 +104,33 @@ const price = (value?: number) =>
 </template>
 
 <style scoped lang="scss">
+.old {
+  display: block;
+  font-family: var(--font-text);
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration-color: var(--hat-red);
+}
+
+// как в списке цен на главной: фирменный шрифт, акцентный цвет
+.now {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+
+  // телефон: две колонки цен в ширину экрана — фирменный шрифт мельче («350 ₾-დან» длиннее русского)
+  @include below(sm) {
+    font-size: 0.8em;
+  }
+}
+
+// зазор между колонками «новая / б/у»: иначе цены на телефоне слипаются
+.price-group__table td + td {
+  padding-left: var(--space-3);
+}
+
 .prices {
   margin-top: var(--space-8);
 
@@ -116,7 +163,8 @@ const price = (value?: number) =>
     display: flex;
     align-items: flex-start;
     gap: var(--space-3);
-    margin: 0;
+    // в колонках нижний отступ последней карточки обрезается — свой отступ сверху
+    margin: var(--space-4) 0 0;
     padding: var(--space-3) var(--space-4);
     font-size: 0.9rem;
     color: var(--color-text-muted);

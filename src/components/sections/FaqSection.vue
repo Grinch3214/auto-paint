@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import BaseIcon from '@/components/BaseIcon.vue'
 import { useAccordion } from '@/composables/useAccordion'
+import { usePromo } from '@/composables/usePromo'
 import { SITE } from '@/config/site'
 import { PRICE_GROUPS } from '@/data/prices'
 import { useContent, useI18n } from '@/i18n'
@@ -15,11 +16,12 @@ const props = defineProps<{ ids: readonly FaqId[] }>()
 
 const { t } = useI18n()
 const content = useContent()
+const { apply } = usePromo()
 
 const items = computed(() =>
   props.ids.map((id) => {
     const entry = content.value.faq.items[id]
-    return { id, question: entry.question, answer: fillPrices(entry.answer, PRICE_GROUPS) }
+    return { id, question: entry.question, answer: fillPrices(entry.answer, PRICE_GROUPS, apply) }
   }),
 )
 
