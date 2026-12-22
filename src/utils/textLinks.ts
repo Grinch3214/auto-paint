@@ -2,7 +2,6 @@ import type { TextPart } from '@/types/content'
 
 const LINK = /\[([^\]]+)\]\((\w+)(?:#(\w+))?\)/g
 
-
 export function parseTextLinks<T extends string>(text: string, pages: readonly T[]): TextPart<T>[] {
   const parts: TextPart<T>[] = []
   let last = 0

@@ -22,13 +22,7 @@ const services = computed(() =>
     <h2>{{ content.services.title }}</h2>
     <p class="lead">{{ content.services.lead }}</p>
     <ul class="services">
-      <li
-        v-for="s in services"
-        :key="s.id"
-        class="service"
-        :class="{ 'has-link': s.page, 'has-tag': s.tag }"
-      >
-        <span v-if="s.tag" class="tape service__tag">{{ s.tag }}</span>
+      <li v-for="s in services" :key="s.id" class="service" :class="{ 'has-link': s.page }">
         <h3 class="service__title">
           <!-- ссылка растянута на всю карточку через ::after: нажимается вся карточка -->
           <RouterLink v-if="s.page" class="service__link" :to="pagePath(s.page, locale)">
@@ -67,8 +61,9 @@ const services = computed(() =>
     grid-template-columns: repeat(3, 1fr);
   }
 
-  // телефон: компактный список-навигация, описание — на странице услуги
+  // телефон: плитки в 2 колонки, описание — на странице услуги
   @include below(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
   }
 }
@@ -95,14 +90,6 @@ const services = computed(() =>
     @include motion {
       transform: translateY(-3px);
     }
-  }
-
-  &__tag {
-    position: absolute;
-    top: -14px;
-    right: var(--space-4);
-    margin: 0;
-    font-size: 0.8rem;
   }
 
   &__title {
@@ -146,17 +133,14 @@ const services = computed(() =>
   }
 
   @include below(md) {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    column-gap: var(--space-3);
-    padding: var(--space-4);
+    padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4);
     border-top: 1px solid var(--color-border);
     border-left: 4px solid var(--color-accent);
 
     &__title {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.8rem;
+      overflow-wrap: break-word;
     }
 
     &__text,
@@ -165,27 +149,23 @@ const services = computed(() =>
       display: none;
     }
 
-    &.has-tag {
-      margin-top: var(--space-3);
-    }
-
-    &__tag {
-      top: -10px;
-      right: var(--space-8);
-      font-size: 0.7rem;
-      padding: 2px 10px 3px;
+    // нечётное число карточек: последняя — на всю ширину, без пустой клетки
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
 
     &__fits {
-      grid-column: 1;
       margin: var(--space-1) 0 0;
+      font-size: 0.75rem;
+      line-height: 1.35;
       color: var(--color-text-muted);
     }
 
     &__arrow {
       display: block;
-      grid-column: 2;
-      grid-row: 1 / span 2;
+      align-self: flex-end;
+      margin-top: auto;
+      padding-top: var(--space-1);
       color: var(--accent-ink);
     }
   }

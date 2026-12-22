@@ -41,7 +41,6 @@ export default {
       title: 'Body repair and dent removal',
       text: 'We pull dents, weld, fix body geometry, repair sills and bumpers, and paint right here in our shop.',
       fits: 'after an accident, dents, rust',
-      tag: 'prep for painting',
     },
     polishing: {
       title: 'Polishing',
