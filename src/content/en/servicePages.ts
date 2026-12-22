@@ -70,10 +70,10 @@ export default {
       ],
     },
     panelPaint: {
-      seoTitle: 'Bumper, Hood, Fender and Door Painting in Batumi — {BRAND}',
+      seoTitle: 'Hood, Door and Roof Painting in Batumi: Prices per Panel — {BRAND}',
       seoDescription:
-        'Car panel painting in Batumi: bumper, hood, fender, door, roof, sills. Prices per panel, color matching by VIN and to your car, our own paint booth.',
-      h1: 'Panel painting: bumper, hood, fender, door',
+        'Car panel painting in Batumi: hood, door, roof, sills, trunk lid, mirrors. Prices per panel, color matching by VIN and to your car, our own paint booth.',
+      h1: 'Panel painting: hood, door, roof, sills',
       lead: 'We paint one panel or several so they match the rest of the body. Before painting we remove dents and rust, and match the color by VIN and to your car.',
       blocks: {
         tape: 'by panel',
@@ -98,7 +98,7 @@ export default {
       ],
     },
     bumperPaint: {
-      seoTitle: 'Bumper painting and repair in Batumi — {BRAND}',
+      seoTitle: 'Bumper painting in Batumi: prices, repair and plastic welding — {BRAND}',
       seoDescription:
         'Bumper painting in Batumi: front and rear, new or repaired. Plastic welding of cracked bumpers, spot repair of corners, prices "from" on the website.',
       h1: 'Bumper painting and repair',
@@ -127,7 +127,7 @@ export default {
       ],
     },
     fenderPaint: {
-      seoTitle: 'Fender painting in Batumi: front and rear, dent repair — {BRAND}',
+      seoTitle: 'Fender painting in Batumi: prices, dent and arch repair — {BRAND}',
       seoDescription:
         'Front and rear fender painting in Batumi: dent repair before painting, rusty wheel arch repair, colour matching by VIN and blending into neighbouring panels. Prices "from" on the website, estimate from photos.',
       h1: 'Fender painting',
@@ -211,10 +211,10 @@ export default {
       ],
     },
     bodyRepair: {
-      seoTitle: 'Body Shop in Batumi: Body Repair with Painting Included | {BRAND}',
+      seoTitle: 'Body Shop in Batumi: Collision Repair and Painting | {BRAND}',
       seoDescription:
-        'Body shop in Batumi: body repair ahead of painting — we pull dents, weld, straighten frames on a jig, repair sills and bumpers, and paint right away in our own booth.',
-      h1: 'Body repair and dent removal before painting',
+        'Body shop in Batumi: collision and body repair ahead of painting — we pull dents, weld, straighten frames on a jig, repair sills and bumpers, and paint right away in our own booth.',
+      h1: 'Body and collision repair before painting',
       photoCaption: 'new doors on the frame bench',
       lead: 'Dent and body repair: we pull, weld and fix body geometry, then paint right here in our shop. No need to drive the car between different garages.',
       blocks: {
