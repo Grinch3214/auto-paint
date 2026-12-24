@@ -10,29 +10,33 @@ Talk to the user in Russian. Site copy is written in Russian first, then transla
 - `npm run build` — typecheck → client → SSR → `scripts/prerender.mjs` (HTML, sitemap, robots into `dist/`)
 - `npm run preview` — serve the built site
 - `npm run lint` — oxlint, `npm run format` — oxfmt
+- `npm run indexnow` — after a deploy: send sitemap URLs (or `-- /path …`) to IndexNow (Bing, Yandex); key file `public/<key>.txt`
 
 ## Structure
 
 ```
 src/
   app.ts, entry-client.ts, entry-server.ts   app factory, hydration, SSR
-  App.vue                                    shell: header, RouterView, footer
+  App.vue                                    shell: promo bar, header, RouterView, footer
   router.ts                                  routes = pages × visible locales
-  config/          site.ts (brand, domain, phone, geo, Google Business links), pages.ts (pages and per-locale slugs)
+  config/          site.ts (brand, domain, phone, geo, Google Business links, sameAs profiles, PROMO — site-wide
+                   discount: null = no promo), pages.ts (pages and per-locale slugs)
   types/           all interfaces and types, by topic (content.ts = shape every locale's content must match)
   constants/       locale-independent constants: image paths, srcset sizes, og images, icons, header height
-  utils/           pure functions without Vue: imageSources, ogImageUrl, formatPrice, padNumber, messengers, schema
+  utils/           pure functions without Vue: imageSources, ogImageUrl, formatPrice, padNumber, messengers, schema,
+                   textLinks (in-text links), promo (discounted price, end date)
   i18n/            locales.ts (3 locales: ru, ka, en; published flag), messages/<lang>.ts — short UI strings
   data/            locale-independent data: prices, servicePages (heroWork, case), blocks, works (pages, home),
-                   cases (step-by-step car stories), faq, stages, services, paintCodes
+                   cases (step-by-step car stories), faq, stages, services, paintCodes, beforeAfter (slider pairs),
+                   reviews (Google reviews shown on the site; add new ones monthly)
   content/<lang>/  content texts by topic; keys typed by ids from data/. Loaded with the locale, read via useContent()
                    (content/index.ts — untranslated locales fall back to ru)
   pages/           pages (…Page.vue)
   components/      shared components (BaseIcon — inline SVG icons from constants/icons.ts)
-    layout/        SiteHeader, SiteFooter, SiteLogo, LangSwitcher, ContactDock (mobile), FloatingContact (desktop)
+    layout/        PromoBar, SiteHeader, SiteFooter, SiteLogo, LangSwitcher, ContactDock (mobile), FloatingContact (desktop)
     sections/      full page sections with their own heading (…Section.vue)
     blocks/        reusable pieces placed inside sections or pages (PriceTable, PhotoLightbox, EstimateForm, MapEmbed…)
-  composables/     useXxx
+  composables/     useXxx (usePromo — promo state: on by config, switched off in the browser after the end date)
   seo/             useSeo (title, description, og:image per page), hreflang
   styles/          _tokens.scss, _mixins.scss, _ui.scss, base.scss
 functions/api/estimate.ts   Cloudflare Pages Function: "estimate by photo" form → Telegram group.
@@ -83,6 +87,8 @@ Do not declare interfaces, types, constants or pure functions in `.vue` files �
 
 - No hardcoded text in templates: short strings go to `i18n/messages`, content to `content/<lang>/`.
 - Content texts are typed by ids from `data/` (`satisfies Record<Id, string>`) so no locale can miss an item.
+- Links to other pages inside block texts (`content/<lang>/blocks.ts`): `[link text](pageId#blockId)` → RouterLink. Only where the text already talks about that service, at most one per block and ~2–3 per page, descriptive link text.
+- Prices come only from `data/prices.ts` (tables, lists, FAQ placeholders like `{bumper}`); a promo discount is applied on top via `usePromo`, never by editing the numbers.
 - Never write: guarantees or turnaround times, "best"/"No. 1", texts copied from autosyndicate / autosyndycate. Staff: «маляры и рихтовщики с опытом от 12 лет» (painters and body repairers, 12+ years).
 - Brand promise (use in copy): «Красим под ключ: выправим, сварим, загрунтуем и покрасим — всё в одном месте». Body-repair line: «Рихтовка и кузовной ремонт: вытягиваем, варим, правим геометрию — и сразу красим у себя. Машину не нужно возить по разным сервисам».
 - Positioning: «покраска полного цикла». Home page, titles and H1 stay about painting. Body repair (кузовной ремонт, рихтовка, сварка, стапель, антикор) is a full service with its own page (`/kuzovnoy-remont`) and prices, but always framed as the first stage of painting, done on site («выправим, сварим — и сразу красим у себя»). Never promise body repair without painting; no PDR. No separate pages for single body operations (welding, frame) until Search Console shows demand.
