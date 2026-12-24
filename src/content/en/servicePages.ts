@@ -220,7 +220,7 @@ export default {
       blocks: {
         tape: 'types of work',
         title: 'What we do with the body',
-        lead: 'Every job ends with painting, right here in our own booth.',
+        lead: 'Everything you would normally take to a panel beater — dents, welding, sills, frame — we do ourselves and paint right away in our own booth.',
       },
       includes: [
         'body inspection and estimate before work starts',
