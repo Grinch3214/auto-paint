@@ -8,7 +8,6 @@ const props = defineProps<{
   before: BeforeAfterImage
   after: BeforeAfterImage
   sizes: string
-  /** первый экран: грузить сразу, без lazy */
   eager?: boolean
 }>()
 
@@ -17,7 +16,6 @@ const { t } = useI18n()
 const root = ref<HTMLElement | null>(null)
 const pos = ref(50)
 const dragging = ref(false)
-// шторка один раз качается при загрузке — подсказка, что её можно тянуть; снимаем при первом касании
 const hinting = ref(true)
 
 function moveTo(clientX: number) {
