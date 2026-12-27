@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { pagePath } from '@/config/pages'
+import { hasPage, pagePath } from '@/config/pages'
 import { useI18n } from '@/i18n'
 import { visibleLocales } from '@/i18n/locales'
 
@@ -9,10 +9,11 @@ const route = useRoute()
 const { t, locale } = useI18n()
 
 const links = computed(() =>
-  visibleLocales().map((l) => ({
-    ...l,
-    to: pagePath(route.meta.pageId ?? 'home', l.code),
-  })),
+  visibleLocales().map((l) => {
+    const id = route.meta.pageId ?? 'home'
+    // блог только на русском: с него другой язык ведёт на главную этого языка
+    return { ...l, to: pagePath(hasPage(id, l.code) ? id : 'home', l.code) }
+  }),
 )
 </script>
 

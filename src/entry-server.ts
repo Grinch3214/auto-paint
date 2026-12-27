@@ -2,7 +2,8 @@ import { createMemoryHistory } from 'vue-router'
 import { renderToString } from 'vue/server-renderer'
 import { createHead, renderSSRHead } from '@unhead/vue/server'
 import { createApp } from './app'
-import { PAGES, pagePath } from './config/pages'
+import { PAGES, hasPage, pagePath } from './config/pages'
+import { ARTICLES } from './data/articles'
 import { SITE } from './config/site'
 import { LOCALES } from './i18n/locales'
 import { pageAlternates } from './seo/alternates'
@@ -25,12 +26,16 @@ export async function render(url: string) {
 /** Все опубликованные URL с языковыми альтернативами — для пререндера и sitemap */
 export function getPrerenderEntries(): PrerenderEntry[] {
   const published = LOCALES.filter((l) => l.published)
-  return PAGES.flatMap((page) =>
-    published.map((l) => ({
-      path: pagePath(page.id, l.code),
-      alternates: pageAlternates(page.id),
-    })),
-  )
+  return PAGES.flatMap((page) => {
+    const article = ARTICLES.find((a) => a.id === page.id)
+    return published
+      .filter((l) => hasPage(page.id, l.code))
+      .map((l) => ({
+        path: pagePath(page.id, l.code),
+        alternates: pageAlternates(page.id),
+        lastmod: article && (article.updated ?? article.published),
+      }))
+  })
 }
 
 export const siteUrl = SITE.url

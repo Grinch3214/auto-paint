@@ -63,15 +63,19 @@ const escapeXml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries
-  .map(
-    ({ path, alternates }) => `  <url>
-    <loc>${escapeXml(siteUrl + path)}</loc>
-${alternates
-  .map(
-    (a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${escapeXml(a.href)}"/>`,
-  )
-  .join('\n')}
-  </url>`,
+  .map(({ path, alternates, lastmod }) =>
+    [
+      '  <url>',
+      `    <loc>${escapeXml(siteUrl + path)}</loc>`,
+      lastmod && `    <lastmod>${lastmod}</lastmod>`,
+      ...alternates.map(
+        (a) =>
+          `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${escapeXml(a.href)}"/>`,
+      ),
+      '  </url>',
+    ]
+      .filter(Boolean)
+      .join('\n'),
   )
   .join('\n')}
 </urlset>

@@ -50,7 +50,11 @@ const pair = computed(() => {
   <section class="page-hero">
     <div class="page-hero__inner" :class="{ 'has-photo': pair || photo }">
       <div class="page-hero__text">
-        <h1 class="page-hero__title">{{ title }}</h1>
+        <!-- над заголовком: хлебные крошки в блоге -->
+        <slot />
+        <h1 class="page-hero__title" :class="{ 'page-hero__title--long': title.length > 40 }">
+          {{ title }}
+        </h1>
         <p class="page-hero__lead">{{ lead }}</p>
         <div class="cta">
           <RouterLink class="btn" :to="{ path: pagePath(page, locale), hash: '#estimate' }">
@@ -120,6 +124,13 @@ const pair = computed(() => {
     max-width: 18ch;
     font-size: clamp(2rem, 6vw, 3.5rem);
     line-height: 1.05;
+
+    // заголовок статьи длиннее заголовка услуги — мельче, иначе на телефоне в 6 строк
+    &--long {
+      max-width: 24ch;
+      font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+      line-height: 1.12;
+    }
   }
 
   &__lead {

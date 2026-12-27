@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import PriceRows from '@/components/blocks/PriceRows.vue'
-import { PAGES, pagePath } from '@/config/pages'
+import { pageIdsFor, pagePath } from '@/config/pages'
 import { SERVICE_BLOCKS } from '@/data/blocks'
 import { useContent, useI18n } from '@/i18n'
 import { parseTextLinks } from '@/utils/textLinks'
@@ -14,14 +14,14 @@ const props = defineProps<{ ids: readonly BlockId[]; heading: SectionHeading }>(
 const { locale } = useI18n()
 const content = useContent()
 
-const pageIds = PAGES.map((p) => p.id)
-
 const blocks = computed(() =>
   props.ids.flatMap((id) => {
     const block = SERVICE_BLOCKS.find((b) => b.id === id)
     if (!block) return []
     const text = content.value.blocks.items[id]
-    return [{ ...block, title: text.title, parts: parseTextLinks(text.text, pageIds) }]
+    return [
+      { ...block, title: text.title, parts: parseTextLinks(text.text, pageIdsFor(locale.value)) },
+    ]
   }),
 )
 </script>

@@ -28,6 +28,9 @@ export const WORK_SIZES_DENSE = {
   portrait: '(min-width: 1024px) 17vw, (min-width: 768px) 25vw, 45vw',
 } as const
 
+/** sizes для карточки статьи в блоге: телефон — на всю ширину, дальше 2 и 3 в ряд */
+export const ARTICLE_CARD_SIZES = '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw'
+
 export const OG_FOLDER = 'og'
 export const HOME_OG_IMAGE = 'chevy-side-after'
 

@@ -1,5 +1,6 @@
 import { computed } from 'vue'
-import { pagePath } from '@/config/pages'
+import { hasPage, pagePath } from '@/config/pages'
+import { BLOG_UI } from '@/content/ru/articles'
 import { SERVICES } from '@/data/services'
 import { useContent, useI18n } from '@/i18n'
 
@@ -40,6 +41,10 @@ export function useNavLinks() {
     ...serviceLinks.value,
     { key: 'prices', to: pagePath('prices', locale.value), label: t((m) => m.nav.prices) },
     { key: 'contacts', to: pagePath('contacts', locale.value), label: t((m) => m.nav.contacts) },
+    // блог только на русском
+    ...(hasPage('blog', locale.value)
+      ? [{ key: 'blog', to: pagePath('blog', locale.value), label: BLOG_UI.nav }]
+      : []),
   ])
 
   return { home, toHome, links, serviceLinks, pageLinks }
