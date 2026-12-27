@@ -12,7 +12,7 @@ const en: Messages = {
   home: {
     seoTitle: 'Car Painting in Batumi — {BRAND}',
     seoDescription:
-      'Car painting in Batumi: full respray and spot repair, dent repair and rustproofing before painting, color matching by VIN and to your car. Free photo estimate on the website, via WhatsApp or at an inspection.',
+      'Car painting in Batumi: bumper from ₾{bumper}, full respray from ₾{fullExterior}. Dent repair and rustproofing before painting, color matching by VIN. Free photo estimate.',
     h1: 'Car painting in Batumi',
     lead: 'Site skeleton. The home page goes here.',
   },

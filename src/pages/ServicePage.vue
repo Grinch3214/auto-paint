@@ -12,11 +12,12 @@ import StagesSection from '@/components/sections/StagesSection.vue'
 import WorksSection from '@/components/sections/WorksSection.vue'
 import { SITE } from '@/config/site'
 import { SERVICE_BLOCKS } from '@/data/blocks'
+import { PRICE_GROUPS } from '@/data/prices'
 import { SERVICE_PAGES } from '@/data/servicePages'
 import { WORKS } from '@/data/works'
 import { useContent } from '@/i18n'
 import { useSeo } from '@/seo/useSeo'
-import { fillBrand } from '@/utils/format'
+import { fillBrand, fillPrices } from '@/utils/format'
 import { ogImageUrl } from '@/utils/image'
 import type { ServicePageId } from '@/types/pages'
 
@@ -32,7 +33,7 @@ const pricesInBlocks = computed(() =>
 
 useSeo({
   title: () => fillBrand(text.value.seoTitle, SITE.brand),
-  description: () => text.value.seoDescription,
+  description: () => fillPrices(text.value.seoDescription, PRICE_GROUPS),
   image: () => {
     const work = WORKS.find((w) => w.id === page.value.heroWork)
     return work && ogImageUrl(work.image)

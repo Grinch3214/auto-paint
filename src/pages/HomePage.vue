@@ -13,15 +13,17 @@ import WorksSection from '@/components/sections/WorksSection.vue'
 import { useBusinessSchema } from '@/composables/useBusinessSchema'
 import { HOME_OG_IMAGE } from '@/constants/images'
 import { FAQ_HOME } from '@/data/faq'
+import { PRICE_GROUPS } from '@/data/prices'
 import { useI18n } from '@/i18n'
 import { useSeo } from '@/seo/useSeo'
+import { fillPrices } from '@/utils/format'
 import { ogImageUrl } from '@/utils/image'
 
 const { t } = useI18n()
 
 useSeo({
   title: () => t((m) => m.home.seoTitle),
-  description: () => t((m) => m.home.seoDescription),
+  description: () => fillPrices(t((m) => m.home.seoDescription), PRICE_GROUPS),
   image: () => ogImageUrl(HOME_OG_IMAGE),
 })
 
