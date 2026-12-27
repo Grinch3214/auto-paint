@@ -2,6 +2,7 @@ import type { ServiceId } from './services'
 
 export type ReviewId =
   | 'igorFender'
+  | 'egorBodyRepair'
   | 'vetalFullPaint'
   | 'kvPolish'
   | 'aliaksandrDoor'

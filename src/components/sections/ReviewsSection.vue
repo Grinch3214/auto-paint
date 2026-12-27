@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BaseIcon from '@/components/BaseIcon.vue'
+import GoogleMark from '@/components/GoogleMark.vue'
 import { pagePath } from '@/config/pages'
 import { SITE } from '@/config/site'
 import { HOME_REVIEWS_LIMIT, REVIEWS, SERVICE_PAGE_REVIEWS_LIMIT } from '@/data/reviews'
@@ -44,8 +45,11 @@ const reviews = computed(() => {
 
     <ul class="reviews">
       <li v-for="r in reviews" :key="r.id" class="review">
-        <span class="stars" role="img" :aria-label="r.starsLabel">
-          <BaseIcon v-for="i in r.rating" :key="i" name="star" />
+        <span class="review__head">
+          <span class="stars" role="img" :aria-label="r.starsLabel">
+            <BaseIcon v-for="i in r.rating" :key="i" name="star" />
+          </span>
+          <GoogleMark class="review__google" />
         </span>
         <p class="review__text">{{ r.text }}</p>
         <p class="review__meta">
@@ -131,6 +135,16 @@ const reviews = computed(() => {
     flex-basis: 85%;
   }
 
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__google {
+    font-size: 1.1rem;
+  }
+
   &__text {
     margin: 0;
   }
@@ -138,6 +152,7 @@ const reviews = computed(() => {
   &__meta {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: var(--space-1) var(--space-3);
     // карточки в ряду одной высоты — подпись прижата к низу
     margin: auto 0 0;
