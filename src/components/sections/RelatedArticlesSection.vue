@@ -49,11 +49,37 @@ const articles = computed(() => {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  // телефон: карточки в одну ленту со свайпом, край следующей виден справа
+  @include below(md) {
+    display: flex;
+    gap: var(--space-3);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   &__item {
     display: flex;
 
     > * {
       flex: 1;
+    }
+
+    @include below(md) {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+
+      &:only-child {
+        flex-basis: 100%;
+      }
     }
   }
 }

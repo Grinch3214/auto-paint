@@ -1,9 +1,11 @@
 import type { ArticleBody, ArticleId } from '@/types/articles'
 import paintCost from './paintCost'
 import polishOrPaint from './polishOrPaint'
+import wheelPowder from './wheelPowder'
 
 // Тексты статей целиком — только для страницы статьи; список и карточки берут ARTICLE_TEASERS
 export const ARTICLE_BODIES = {
   paintCost,
   polishOrPaint,
+  wheelPowder,
 } satisfies Record<ArticleId, ArticleBody>
