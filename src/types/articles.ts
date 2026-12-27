@@ -3,7 +3,7 @@ import type { PriceItemId } from './prices'
 import type { ServiceId } from './services'
 import type { WorkId } from './works'
 
-export type ArticleId = 'paintCost'
+export type ArticleId = 'paintCost' | 'polishOrPaint'
 
 export interface Article {
   id: ArticleId
@@ -36,6 +36,8 @@ export interface ArticleSection {
   points?: readonly { title: string; text: string }[]
   /** абзац после списка, цен или подразделов */
   after?: string
+  /** наши фото в конце раздела */
+  photos?: readonly WorkId[]
 }
 
 export interface ArticleBody {

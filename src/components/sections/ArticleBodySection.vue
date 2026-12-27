@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArticlePhotos from '@/components/blocks/ArticlePhotos.vue'
 import LinkedText from '@/components/blocks/LinkedText.vue'
 import PriceRows from '@/components/blocks/PriceRows.vue'
 import { BLOG_UI } from '@/content/ru/articles'
@@ -34,6 +35,7 @@ defineProps<{ sections: readonly ArticleSection[] }>()
         </div>
       </template>
       <p v-if="s.after"><LinkedText :text="s.after" /></p>
+      <ArticlePhotos v-if="s.photos" :ids="s.photos" />
     </section>
   </div>
 </template>
