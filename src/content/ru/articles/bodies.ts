@@ -1,6 +1,7 @@
 import type { ArticleBody, ArticleId } from '@/types/articles'
 import paintCost from './paintCost'
 import polishOrPaint from './polishOrPaint'
+import bumperRepair from './bumperRepair'
 import localOrWhole from './localOrWhole'
 import wheelPowder from './wheelPowder'
 
@@ -10,4 +11,5 @@ export const ARTICLE_BODIES = {
   polishOrPaint,
   wheelPowder,
   localOrWhole,
+  bumperRepair,
 } satisfies Record<ArticleId, ArticleBody>
