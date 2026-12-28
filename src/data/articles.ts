@@ -3,6 +3,14 @@ import type { Article } from '@/types/articles'
 // Блог — только на русском (docs/blog.md). Новые статьи — сверху
 export const ARTICLES: readonly Article[] = [
   {
+    id: 'localOrWhole',
+    slug: 'lokalnaya-pokraska-ili-vsya-detal',
+    published: '2026-12-28',
+    work: 'outlanderRepairZone',
+    services: ['spotRepair', 'panelPaint'],
+    related: ['polishOrPaint', 'paintCost'],
+  },
+  {
     id: 'wheelPowder',
     slug: 'pokraska-diskov-poroshok-ili-kraska',
     published: '2026-12-28',
@@ -16,7 +24,7 @@ export const ARTICLES: readonly Article[] = [
     published: '2026-12-28',
     work: 'polishDoors',
     services: ['polishing', 'spotRepair'],
-    related: ['paintCost'],
+    related: ['localOrWhole', 'paintCost'],
   },
   {
     id: 'paintCost',
@@ -24,6 +32,6 @@ export const ARTICLES: readonly Article[] = [
     published: '2026-12-28',
     work: 'outlanderBaseCoat',
     services: ['panelPaint', 'fullPaint', 'spotRepair'],
-    related: ['polishOrPaint'],
+    related: ['localOrWhole', 'polishOrPaint'],
   },
 ]

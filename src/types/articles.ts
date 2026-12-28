@@ -3,7 +3,7 @@ import type { PriceItemId } from './prices'
 import type { ServiceId } from './services'
 import type { WorkId } from './works'
 
-export type ArticleId = 'paintCost' | 'polishOrPaint' | 'wheelPowder'
+export type ArticleId = 'paintCost' | 'polishOrPaint' | 'wheelPowder' | 'localOrWhole'
 
 export interface Article {
   id: ArticleId
