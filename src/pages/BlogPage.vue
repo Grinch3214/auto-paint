@@ -34,7 +34,7 @@ useJsonLd(() => [breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: SITE.u
     <h2>{{ BLOG_UI.list.title }}</h2>
     <ul class="list">
       <li v-for="a in ARTICLES" :key="a.id" class="list__item">
-        <ArticleCard :article="a" />
+        <ArticleCard :article="a" compact />
       </li>
     </ul>
   </section>
@@ -48,6 +48,10 @@ useJsonLd(() => [breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: SITE.u
   margin: var(--space-6) 0 0;
   padding: 0;
   list-style: none;
+
+  @include below(md) {
+    gap: var(--space-2);
+  }
 
   @include above(md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -8,7 +8,8 @@ import { useContent } from '@/i18n'
 import { imageSources } from '@/utils/image'
 import type { Article } from '@/types/articles'
 
-const props = defineProps<{ article: Article }>()
+// compact — на телефоне строка «фото слева, заголовок справа»: список блога не растягивается в полотно
+const props = defineProps<{ article: Article; compact?: boolean }>()
 
 const content = useContent()
 
@@ -25,7 +26,7 @@ const photo = computed(() => {
 </script>
 
 <template>
-  <article class="card">
+  <article class="card" :class="{ 'card--compact': compact }">
     <img
       v-if="photo"
       class="card__img"
@@ -118,6 +119,45 @@ const photo = computed(() => {
     padding-top: var(--space-2);
     font-weight: 700;
     color: var(--accent-ink);
+  }
+
+  &--compact {
+    @include below(md) {
+      flex-direction: row;
+      align-items: stretch;
+      border-top-width: 1px;
+      border-left: 4px solid var(--color-accent);
+
+      .card__img {
+        flex: none;
+        width: 104px;
+        aspect-ratio: 1;
+      }
+
+      .card__body {
+        justify-content: center;
+        gap: var(--space-1);
+        padding: var(--space-3) var(--space-4);
+      }
+
+      .card__title {
+        font-size: 0.85rem;
+        overflow-wrap: break-word;
+      }
+
+      .card__text {
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 0.85rem;
+        line-height: 1.35;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .card__more {
+        display: none;
+      }
+    }
   }
 }
 </style>
