@@ -3,6 +3,14 @@ import type { Article } from '@/types/articles'
 // Блог — только на русском (docs/blog.md). Новые статьи — сверху
 export const ARTICLES: readonly Article[] = [
   {
+    id: 'rustBatumi',
+    slug: 'rzhavchina-na-mashine-v-batumi',
+    published: '2026-12-28',
+    work: 'nissanScrapes',
+    services: ['bodyRepair', 'spotRepair'],
+    related: ['localOrWhole', 'bumperRepair'],
+  },
+  {
     id: 'bumperRepair',
     slug: 'remont-ili-zamena-bampera',
     published: '2026-12-28',

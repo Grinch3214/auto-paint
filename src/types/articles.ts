@@ -9,6 +9,7 @@ export type ArticleId =
   | 'wheelPowder'
   | 'localOrWhole'
   | 'bumperRepair'
+  | 'rustBatumi'
 
 export interface Article {
   id: ArticleId
