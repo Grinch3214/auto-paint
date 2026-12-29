@@ -94,5 +94,25 @@ export default {
       alt: 'Mirror and pillar after polishing, highlights without swirls',
       tag: 'mirror · pillar',
     },
+    nissanDoorDent: {
+      alt: 'Dent low on the rear door of a grey Nissan before repair',
+      tag: 'door · dent',
+    },
+    nissanFenderDent: {
+      alt: 'Dent on the Nissan rear quarter next to the fuel door before repair',
+      tag: 'quarter · dent',
+    },
+    nissanScrapes: {
+      alt: 'Nissan rear door and quarter in the shop: dents and scraped paint',
+      tag: 'door and quarter · before',
+    },
+    nissanSideAfter: {
+      alt: 'Grey Nissan after dent repair and painting of the rear door and quarter',
+      tag: 'door and quarter · after',
+    },
+    nissanFuelDoorGloss: {
+      alt: 'Nissan rear quarter after painting: even gloss around the fuel door',
+      tag: 'quarter · gloss',
+    },
   },
 } satisfies Content['works']

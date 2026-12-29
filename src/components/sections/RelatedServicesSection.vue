@@ -3,9 +3,11 @@ import { computed } from 'vue'
 import { pagePath } from '@/config/pages'
 import { SERVICES } from '@/data/services'
 import { useContent, useI18n } from '@/i18n'
+import type { SectionHeading } from '@/types/content'
 import type { ServiceId } from '@/types/services'
 
-const props = defineProps<{ ids: readonly ServiceId[] }>()
+// heading — свой заголовок (в статье блога); по умолчанию «Что ещё красим»
+const props = defineProps<{ ids: readonly ServiceId[]; heading?: Omit<SectionHeading, 'lead'> }>()
 
 const { locale } = useI18n()
 const content = useContent()
@@ -21,8 +23,8 @@ const services = computed(() =>
 
 <template>
   <section class="section">
-    <span class="tape">{{ content.servicePages.related.tape }}</span>
-    <h2>{{ content.servicePages.related.title }}</h2>
+    <span class="tape">{{ (heading ?? content.servicePages.related).tape }}</span>
+    <h2>{{ (heading ?? content.servicePages.related).title }}</h2>
     <ul class="related">
       <li v-for="s in services" :key="s.id" class="related__item">
         <h3 class="related__title">{{ s.title }}</h3>

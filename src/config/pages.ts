@@ -1,8 +1,10 @@
+import { ARTICLES } from '@/data/articles'
 import { getLocale } from '@/i18n/locales'
 import type { Locale } from '@/types/i18n'
 import type { PageDef, PageId } from '@/types/pages'
 
 const servicePage = () => import('@/pages/ServicePage.vue')
+const articlePage = () => import('@/pages/ArticlePage.vue')
 
 export const PAGES: readonly PageDef[] = [
   {
@@ -88,12 +90,33 @@ export const PAGES: readonly PageDef[] = [
     slugs: { ru: 'politika-konfidencialnosti', ka: 'konfidencialuroba', en: 'privacy-policy' },
     component: () => import('@/pages/PrivacyPage.vue'),
   },
+  {
+    id: 'blog',
+    slugs: { ru: 'blog' },
+    component: () => import('@/pages/BlogPage.vue'),
+  },
+  ...ARTICLES.map((a) => ({
+    id: a.id,
+    slugs: { ru: `blog/${a.slug}` },
+    component: articlePage,
+    props: { id: a.id },
+  })),
 ]
+
+export function hasPage(id: PageId, locale: Locale): boolean {
+  return PAGES.some((p) => p.id === id && p.slugs[locale] !== undefined)
+}
+
+/** id страниц, которые есть на этом языке — для ссылок в текстах */
+export function pageIdsFor(locale: Locale): PageId[] {
+  return PAGES.filter((p) => p.slugs[locale] !== undefined).map((p) => p.id)
+}
 
 export function pagePath(id: PageId, locale: Locale): string {
   const page = PAGES.find((p) => p.id === id)
   if (!page) throw new Error(`Unknown page: ${id}`)
   const { prefix } = getLocale(locale)
   const slug = page.slugs[locale]
+  if (slug === undefined) throw new Error(`Page ${id} has no ${locale} version`)
   return slug ? `${prefix}/${slug}` : `${prefix}/`
 }

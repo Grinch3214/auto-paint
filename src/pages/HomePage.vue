@@ -23,7 +23,11 @@ const { t } = useI18n()
 
 useSeo({
   title: () => t((m) => m.home.seoTitle),
-  description: () => fillPrices(t((m) => m.home.seoDescription), PRICE_GROUPS),
+  description: () =>
+    fillPrices(
+      t((m) => m.home.seoDescription),
+      PRICE_GROUPS,
+    ),
   image: () => ogImageUrl(HOME_OG_IMAGE),
 })
 

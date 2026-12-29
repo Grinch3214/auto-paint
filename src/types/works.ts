@@ -26,6 +26,11 @@ export type WorkId =
   | 'polishDoors'
   | 'polishReflection'
   | 'polishMirror'
+  | 'nissanDoorDent'
+  | 'nissanFenderDent'
+  | 'nissanScrapes'
+  | 'nissanSideAfter'
+  | 'nissanFuelDoorGloss'
 
 export interface Work {
   id: WorkId

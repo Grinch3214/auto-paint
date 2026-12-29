@@ -77,3 +77,50 @@ export function businessSchema(input: BusinessSchemaInput) {
     },
   }
 }
+
+/** JSON-LD BreadcrumbList: путь к странице — «Главная › Блог › Статья» */
+export function breadcrumbSchema(items: readonly { name: string; url: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  }
+}
+
+export interface BlogPostingInput {
+  url: string
+  siteUrl: string
+  brand: string
+  headline: string
+  description: string
+  image: string
+  published: string
+  modified: string
+}
+
+/** JSON-LD BlogPosting: автор и издатель — мастерская (ссылка на разметку AutoBodyShop) */
+export function blogPostingSchema(input: BlogPostingInput) {
+  const business = {
+    '@type': 'AutoBodyShop',
+    '@id': `${input.siteUrl}/#business`,
+    name: input.brand,
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
+    headline: input.headline,
+    description: input.description,
+    image: input.image,
+    datePublished: input.published,
+    dateModified: input.modified,
+    inLanguage: 'ru',
+    author: business,
+    publisher: business,
+  }
+}

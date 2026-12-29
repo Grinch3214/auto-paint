@@ -20,7 +20,8 @@ src/
   App.vue                                    shell: promo bar, header, RouterView, footer
   router.ts                                  routes = pages × visible locales
   config/          site.ts (brand, domain, phone, geo, Google Business links, sameAs profiles, PROMO — site-wide
-                   discount: null = no promo), pages.ts (pages and per-locale slugs)
+                   discount: null = no promo), pages.ts (pages and per-locale slugs; a page without a slug for a
+                   locale doesn't exist there — the blog is ru only: `hasPage`, `pageIdsFor`)
   types/           all interfaces and types, by topic (content.ts = shape every locale's content must match)
   constants/       locale-independent constants: image paths, srcset sizes, og images, icons, header height
   utils/           pure functions without Vue: imageSources, ogImageUrl, formatPrice, padNumber, messengers, schema,
@@ -28,9 +29,12 @@ src/
   i18n/            locales.ts (3 locales: ru, ka, en; published flag), messages/<lang>.ts — short UI strings
   data/            locale-independent data: prices, servicePages (heroWork, case), blocks, works (pages, home),
                    cases (step-by-step car stories), faq, stages, services, paintCodes, beforeAfter (slider pairs),
-                   reviews (Google reviews shown on the site; add new ones monthly)
+                   reviews (Google reviews shown on the site; add new ones monthly), articles (blog: slug, dates,
+                   photo, related services)
   content/<lang>/  content texts by topic; keys typed by ids from data/. Loaded with the locale, read via useContent()
                    (content/index.ts — untranslated locales fall back to ru)
+  content/ru/articles/  blog (ru only, not part of Content): index.ts — BLOG_UI + ARTICLE_TEASERS (cards),
+                   <id>.ts — article text, bodies.ts — map for ArticlePage. Plan and rules: docs/blog.md
   pages/           pages (…Page.vue)
   components/      shared components (BaseIcon — inline SVG icons from constants/icons.ts)
     layout/        PromoBar, SiteHeader, SiteFooter, SiteLogo, LangSwitcher, ContactDock (mobile), FloatingContact (desktop)

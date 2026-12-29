@@ -1,6 +1,6 @@
 import type { RouteRecordRaw, RouterHistory } from 'vue-router'
 import { createRouter as createVueRouter } from 'vue-router'
-import { PAGES, pagePath } from '@/config/pages'
+import { PAGES, hasPage, pagePath } from '@/config/pages'
 import { HEADER_HEIGHT } from '@/constants/layout'
 import { DEFAULT_LOCALE, visibleLocales } from '@/i18n/locales'
 import type { Locale } from '@/types/i18n'
@@ -22,13 +22,15 @@ export function localeFromPath(path: string): Locale {
 
 function buildRoutes(): RouteRecordRaw[] {
   const pageRoutes = PAGES.flatMap((page) =>
-    visibleLocales().map(({ code }) => ({
-      path: pagePath(page.id, code),
-      name: `${page.id}:${code}`,
-      component: page.component,
-      props: page.props,
-      meta: { locale: code, pageId: page.id },
-    })),
+    visibleLocales()
+      .filter(({ code }) => hasPage(page.id, code))
+      .map(({ code }) => ({
+        path: pagePath(page.id, code),
+        name: `${page.id}:${code}`,
+        component: page.component,
+        props: page.props,
+        meta: { locale: code, pageId: page.id },
+      })),
   )
   return [
     ...pageRoutes,
