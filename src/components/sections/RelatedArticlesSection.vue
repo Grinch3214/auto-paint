@@ -6,10 +6,10 @@ import { ARTICLES } from '@/data/articles'
 import { SERVICES } from '@/data/services'
 import { useI18n } from '@/i18n'
 import type { ArticleId } from '@/types/articles'
-import type { ServicePageId } from '@/types/pages'
+import type { PageId } from '@/types/pages'
 
 // «Статьи по теме»: на странице услуги — статьи о ней, в статье — связанные статьи. Блог только на русском
-const props = defineProps<{ page?: ServicePageId; ids?: readonly ArticleId[] }>()
+const props = defineProps<{ page?: PageId; ids?: readonly ArticleId[] }>()
 
 const { locale } = useI18n()
 

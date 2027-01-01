@@ -6,6 +6,7 @@ import bumperRepair from './bumperRepair'
 import localOrWhole from './localOrWhole'
 import wheelPowder from './wheelPowder'
 import usaCar from './usaCar'
+import colorMismatch from './colorMismatch'
 
 // Тексты статей целиком — только для страницы статьи; список и карточки берут ARTICLE_TEASERS
 export const ARTICLE_BODIES = {
@@ -16,4 +17,5 @@ export const ARTICLE_BODIES = {
   bumperRepair,
   rustBatumi,
   usaCar,
+  colorMismatch,
 } satisfies Record<ArticleId, ArticleBody>

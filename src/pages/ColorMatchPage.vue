@@ -5,6 +5,7 @@ import FaqSection from '@/components/sections/FaqSection.vue'
 import InfoCardsSection from '@/components/sections/InfoCardsSection.vue'
 import PageHeroSection from '@/components/sections/PageHeroSection.vue'
 import PaintCodeSection from '@/components/sections/PaintCodeSection.vue'
+import RelatedArticlesSection from '@/components/sections/RelatedArticlesSection.vue'
 import RelatedServicesSection from '@/components/sections/RelatedServicesSection.vue'
 import { SITE } from '@/config/site'
 import { FAQ_COLOR_MATCH } from '@/data/faq'
@@ -30,5 +31,6 @@ useSeo({
   <PaintCodeSection />
   <EstimateSection />
   <RelatedServicesSection :ids="COLOR_MATCH_RELATED" />
+  <RelatedArticlesSection page="colorMatch" />
   <FaqSection :ids="FAQ_COLOR_MATCH" />
 </template>

@@ -11,6 +11,7 @@ export type ArticleId =
   | 'bumperRepair'
   | 'rustBatumi'
   | 'usaCar'
+  | 'colorMismatch'
 
 export interface Article {
   id: ArticleId
