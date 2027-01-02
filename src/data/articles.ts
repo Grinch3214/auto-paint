@@ -3,6 +3,14 @@ import type { Article } from '@/types/articles'
 // Блог — только на русском (docs/blog.md). Новые статьи — сверху
 export const ARTICLES: readonly Article[] = [
   {
+    id: 'puttyLayer',
+    slug: 'shpaklevka-posle-rihtovki',
+    published: '2027-01-02',
+    work: 'nissanDoorDent',
+    services: ['bodyRepair', 'fenderPaint'],
+    related: ['colorMismatch', 'rustBatumi'],
+  },
+  {
     id: 'colorMismatch',
     slug: 'pochemu-kraska-ne-sovpadaet-po-cvetu',
     published: '2027-01-01',

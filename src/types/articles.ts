@@ -12,17 +12,14 @@ export type ArticleId =
   | 'rustBatumi'
   | 'usaCar'
   | 'colorMismatch'
+  | 'puttyLayer'
 
 export interface Article {
   id: ArticleId
-  /** адрес — /blog/<slug> */
   slug: string
-  /** даты ISO 'YYYY-MM-DD': на странице не показываем, только разметка и sitemap */
   published: string
   updated?: string
-  /** фото в шапке и превью ссылки */
   work: WorkId
-  /** услуги по теме: блок в конце статьи и «Статьи по теме» на их страницах */
   services: readonly ServiceId[]
   related?: readonly ArticleId[]
 }
@@ -33,18 +30,13 @@ export interface ArticleTeaser {
 }
 
 export interface ArticleSection {
-  /** якорь для оглавления */
   id: string
   title: string
-  /** абзацы: ссылки `[текст](pageId#якорь)`, цены — `{priceId}` */
   paragraphs: readonly string[]
   list?: readonly string[]
   prices?: readonly PriceItemId[]
-  /** подразделы с заголовком h3 */
   points?: readonly { title: string; text: string }[]
-  /** абзац после списка, цен или подразделов */
   after?: string
-  /** наши фото в конце раздела */
   photos?: readonly WorkId[]
 }
 

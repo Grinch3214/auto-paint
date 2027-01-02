@@ -7,6 +7,7 @@ import localOrWhole from './localOrWhole'
 import wheelPowder from './wheelPowder'
 import usaCar from './usaCar'
 import colorMismatch from './colorMismatch'
+import puttyLayer from './puttyLayer'
 
 // Тексты статей целиком — только для страницы статьи; список и карточки берут ARTICLE_TEASERS
 export const ARTICLE_BODIES = {
@@ -18,4 +19,5 @@ export const ARTICLE_BODIES = {
   rustBatumi,
   usaCar,
   colorMismatch,
+  puttyLayer,
 } satisfies Record<ArticleId, ArticleBody>
